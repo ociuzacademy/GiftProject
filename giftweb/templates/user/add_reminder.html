@@ -1,0 +1,190 @@
+{% extends 'user/user_index.html' %}
+
+{% block content %}
+
+<style>
+
+.reminder-section{
+    padding:80px 0;
+    background:#fff7f8;
+    min-height:100vh;
+}
+
+.reminder-container{
+    max-width:700px;
+    margin:auto;
+}
+
+.reminder-card{
+    background:white;
+    padding:45px;
+    border-radius:30px;
+    box-shadow:0 10px 35px rgba(0,0,0,0.08);
+}
+
+.reminder-title{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.reminder-title h2{
+    font-size:42px;
+    color:#1e1410;
+}
+
+.form-group{
+    margin-bottom:22px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:10px;
+    font-weight:600;
+}
+
+.form-control{
+    width:100%;
+    padding:15px;
+    border:1px solid #ddd;
+    border-radius:14px;
+    font-size:15px;
+}
+
+.submit-btn{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:14px;
+    background:#c9536a;
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+</style>
+
+<section class="reminder-section">
+
+    <div class="container reminder-container">
+
+        <div class="reminder-card">
+
+            <div class="reminder-title">
+
+                <h2>
+                    Add Reminder
+                </h2>
+
+            </div>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="form-group">
+
+                    <label>
+                        Person Name
+                    </label>
+
+                    <input type="text"
+                           name="person_name"
+                           class="form-control"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Occasion Type
+                    </label>
+
+                    <select name="occasion_type"
+                            class="form-control"
+                            required>
+
+                        <option value="">
+                            Select Occasion
+                        </option>
+
+                        <option value="BIRTHDAY">
+                            Birthday
+                        </option>
+
+                        <option value="ANNIVERSARY">
+                            Anniversary
+                        </option>
+
+                        <option value="WEDDING">
+                            Wedding
+                        </option>
+
+                        <option value="VALENTINE">
+                            Valentine
+                        </option>
+
+                        <option value="OTHER">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Event Date
+                    </label>
+
+                    <input type="date"
+                           name="event_date"
+                           class="form-control"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Reminder Before (Days)
+                    </label>
+
+                    <input type="number"
+                           name="reminder_days_before"
+                           class="form-control"
+                           value="3"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Message
+                    </label>
+
+                    <textarea name="message"
+                              rows="4"
+                              class="form-control"></textarea>
+
+                </div>
+
+                <button type="submit"
+                        class="submit-btn">
+
+                    Save Reminder
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

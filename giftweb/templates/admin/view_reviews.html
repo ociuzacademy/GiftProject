@@ -1,0 +1,176 @@
+{% extends 'admin/admin_index.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<style>
+
+.review-section{
+    padding:60px 0;
+    background:#fff7f8;
+    min-height:100vh;
+}
+
+.review-container{
+    max-width:1400px;
+    margin:auto;
+}
+
+.review-title{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.review-title h2{
+    font-size:42px;
+    color:#1e1410;
+}
+
+.review-grid{
+    display:grid;
+    gap:25px;
+}
+
+.review-card{
+    background:white;
+    border-radius:25px;
+    padding:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.review-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.review-user{
+    font-size:24px;
+    font-weight:700;
+}
+
+.review-rating{
+    color:#c9536a;
+    font-size:22px;
+}
+
+.review-product{
+    color:#666;
+    margin-bottom:15px;
+}
+
+.review-message{
+    line-height:1.9;
+    color:#444;
+    margin-bottom:20px;
+}
+
+.reply-box{
+    background:#fff7f8;
+    padding:18px;
+    border-radius:16px;
+    margin-bottom:20px;
+}
+
+.reply-btn{
+    display:inline-block;
+    padding:14px 24px;
+    background:#c9536a;
+    color:white;
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:600;
+}
+
+</style>
+
+<section class="review-section">
+
+    <div class="container review-container">
+
+        <div class="review-title">
+
+            <h2>
+
+                Product Reviews
+
+            </h2>
+
+        </div>
+
+        <div class="review-grid">
+
+            {% for review in reviews %}
+
+            <div class="review-card">
+
+                <div class="review-top">
+
+                    <div class="review-user">
+
+                        {{ review.user.name }}
+
+                    </div>
+
+                    <div class="review-rating">
+
+                        {% for i in "12345" %}
+
+                            {% if forloop.counter <= review.rating %}
+
+                            ⭐
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+                <div class="review-product">
+
+                    Product:
+                    {{ review.gift.gift_name }}
+
+                </div>
+
+                <div class="review-message">
+
+                    {{ review.review }}
+
+                </div>
+
+                {% if review.admin_reply %}
+
+                <div class="reply-box">
+
+                    <strong>Admin Reply:</strong>
+                    <br><br>
+
+                    {{ review.admin_reply }}
+
+                </div>
+
+                {% endif %}
+
+                <a href="{% url 'admin_reply_review' review.id %}"
+                   class="reply-btn">
+
+                    Reply
+
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

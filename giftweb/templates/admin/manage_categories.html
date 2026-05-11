@@ -1,0 +1,632 @@
+{% extends 'admin/admin_index.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<style>
+
+.category-section{
+    padding:80px 0;
+    background:linear-gradient(to bottom,#fff,#fff5f5);
+    min-height:100vh;
+}
+
+.category-container{
+    max-width:1300px;
+    margin:auto;
+}
+
+.category-title{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.category-title h2{
+    font-size:42px;
+    margin-bottom:10px;
+    color:#1e1410;
+}
+
+.category-title p{
+    color:#777;
+}
+
+/* FORM CARD */
+
+.category-card{
+    background:white;
+    border-radius:30px;
+    padding:40px;
+    box-shadow:0 15px 50px rgba(0,0,0,0.08);
+    margin-bottom:40px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.full-width{
+    grid-column:1/3;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+.form-control{
+    width:100%;
+    padding:15px;
+    border:1px solid #ddd;
+    border-radius:14px;
+    background:#fafafa;
+    outline:none;
+    transition:0.3s;
+}
+
+.form-control:focus{
+    border-color:#c9536a;
+    background:white;
+    box-shadow:0 0 0 4px rgba(201,83,106,0.1);
+}
+
+textarea.form-control{
+    resize:none;
+    height:120px;
+}
+
+.submit-btn{
+    width:100%;
+    padding:16px;
+    border:none;
+    background:linear-gradient(135deg,#c9536a,#a83852);
+    color:white;
+    border-radius:14px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:600;
+    margin-top:10px;
+    transition:0.3s;
+}
+
+.submit-btn:hover{
+    transform:translateY(-3px);
+}
+
+/* SEARCH */
+
+.search-box{
+    margin-bottom:25px;
+}
+
+.search-input-wrapper{
+    position:relative;
+}
+
+.search-input{
+    width:100%;
+    padding:15px 20px;
+    border:1px solid #ddd;
+    border-radius:14px;
+    outline:none;
+    background:#fff;
+    transition:0.3s;
+    font-size:15px;
+}
+
+.search-input:focus{
+    border-color:#c9536a;
+    box-shadow:0 0 0 4px rgba(201,83,106,0.1);
+}
+
+/* TABLE */
+
+.table-wrapper{
+    background:white;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 15px 50px rgba(0,0,0,0.08);
+}
+
+.category-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.category-table thead{
+    background:linear-gradient(135deg,#c9536a,#a83852);
+    color:white;
+}
+
+.category-table th,
+.category-table td{
+    padding:20px;
+    text-align:left;
+}
+
+.category-table tr{
+    border-bottom:1px solid #f1f1f1;
+    transition:0.3s;
+}
+
+.category-table tr:hover{
+    background:#fff7f7;
+}
+
+.category-image{
+    width:90px;
+    height:90px;
+    object-fit:cover;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+.status-active{
+    color:green;
+    font-weight:600;
+}
+
+.status-inactive{
+    color:red;
+    font-weight:600;
+}
+
+/* ACTION BUTTONS */
+
+.action-buttons{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.action-btn{
+    padding:10px 18px;
+    border-radius:10px;
+    text-decoration:none;
+    color:white;
+    font-size:14px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.edit-btn{
+    background:#0d6efd;
+}
+
+.edit-btn:hover{
+    background:#0b5ed7;
+}
+
+.inactive-btn{
+    background:#dc3545;
+}
+
+.inactive-btn:hover{
+    background:#bb2d3b;
+}
+
+.active-btn{
+    background:#198754;
+}
+
+.active-btn:hover{
+    background:#157347;
+}
+
+/* PAGINATION */
+
+.pagination{
+    margin-top:30px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+}
+
+.pagination a{
+    padding:12px 20px;
+    background:#c9536a;
+    color:white;
+    text-decoration:none;
+    border-radius:10px;
+}
+
+.pagination span{
+    font-weight:600;
+}
+
+/* NO RESULT */
+
+.no-result{
+    text-align:center;
+    padding:30px;
+    color:#999;
+    display:none;
+    font-size:18px;
+    font-weight:600;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:992px){
+
+    .table-wrapper{
+        overflow-x:auto;
+    }
+
+    .category-table{
+        min-width:1100px;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .full-width{
+        grid-column:auto;
+    }
+
+}
+
+</style>
+
+<section class="category-section">
+
+    <div class="container category-container">
+
+        <!-- TITLE -->
+
+        <div class="category-title">
+
+            <h2>
+                Manage Gift Categories
+            </h2>
+
+            <p>
+                Add, search, edit and manage all categories
+            </p>
+
+        </div>
+
+        <!-- FORM -->
+
+        <div class="category-card">
+
+            <form method="POST"
+                  enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                <div class="form-grid">
+
+                    <!-- CATEGORY NAME -->
+
+                    <div class="form-group">
+
+                        <label>Category Name</label>
+
+                        <input type="text"
+                               name="category_name"
+                               class="form-control"
+                               placeholder="Enter category name"
+                               required>
+
+                    </div>
+
+                    <!-- IMAGE -->
+
+                    <div class="form-group">
+
+                        <label>Category Image</label>
+
+                        <input type="file"
+                               name="category_image"
+                               class="form-control"
+                               required>
+
+                    </div>
+
+                    <!-- DESCRIPTION -->
+
+                    <div class="form-group full-width">
+
+                        <label>Description</label>
+
+                        <textarea name="description"
+                                  class="form-control"
+                                  placeholder="Enter category description"
+                                  required></textarea>
+
+                    </div>
+
+                </div>
+
+                <button type="submit"
+                        class="submit-btn">
+
+                    Add Category
+
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- AUTO SEARCH -->
+
+        <div class="search-box">
+
+            <div class="search-input-wrapper">
+
+                <input type="text"
+                       id="searchInput"
+                       class="search-input"
+                       placeholder="Search Categories Automatically...">
+
+            </div>
+
+        </div>
+
+        <!-- TABLE -->
+
+        <div class="table-wrapper">
+
+            <table class="category-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>#</th>
+
+                        <th>Image</th>
+
+                        <th>Category</th>
+
+                        <th>Description</th>
+
+                        <th>Added Date</th>
+
+                        <th>Status</th>
+
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="categoryTable">
+
+                    {% for category in categories %}
+
+                    <tr>
+
+                        <!-- NUMBER -->
+
+                        <td>
+                            {{ forloop.counter }}
+                        </td>
+
+                        <!-- IMAGE -->
+
+                        <td>
+
+                            <img src="{{ category.category_image.url }}"
+                                 class="category-image">
+
+                        </td>
+
+                        <!-- NAME -->
+
+                        <td>
+
+                            <strong>
+                                {{ category.category_name }}
+                            </strong>
+
+                        </td>
+
+                        <!-- DESCRIPTION -->
+
+                        <td>
+                            {{ category.description }}
+                        </td>
+
+                        <!-- DATE -->
+
+                        <td>
+                            {{ category.created_at|date:"M d, Y" }}
+                        </td>
+
+                        <!-- STATUS -->
+
+                        <td>
+
+                            {% if category.status == 'ACTIVE' %}
+
+                                <span class="status-active">
+
+                                    ACTIVE
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="status-inactive">
+
+                                    INACTIVE
+
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <!-- ACTION -->
+
+                        <td>
+
+                            <div class="action-buttons">
+
+                                <!-- EDIT -->
+
+                                <a href="{% url 'edit_category' category.id %}"
+                                   class="action-btn edit-btn">
+
+                                    Edit
+
+                                </a>
+
+                                <!-- ACTIVE / INACTIVE -->
+
+                                {% if category.status == 'ACTIVE' %}
+
+                                    <a href="{% url 'inactive_category' category.id %}"
+                                       class="action-btn inactive-btn">
+
+                                        Inactivate
+
+                                    </a>
+
+                                {% else %}
+
+                                    <a href="{% url 'active_category' category.id %}"
+                                       class="action-btn active-btn">
+
+                                        Activate
+
+                                    </a>
+
+                                {% endif %}
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="7"
+                            style="text-align:center;padding:40px;">
+
+                            No Categories Found
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- NO RESULT -->
+
+        <div id="noResult"
+             class="no-result">
+
+            No Matching Categories Found
+
+        </div>
+
+        <!-- PAGINATION -->
+
+        <div class="pagination">
+
+            {% if categories.has_previous %}
+
+                <a href="?page={{ categories.previous_page_number }}">
+
+                    Previous
+
+                </a>
+
+            {% endif %}
+
+            <span>
+
+                Page {{ categories.number }}
+                of
+                {{ categories.paginator.num_pages }}
+
+            </span>
+
+            {% if categories.has_next %}
+
+                <a href="?page={{ categories.next_page_number }}">
+
+                    Next
+
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- AUTO SEARCH SCRIPT -->
+
+<script>
+
+document.getElementById("searchInput").addEventListener("keyup", function () {
+
+    let value = this.value.toLowerCase();
+
+    let rows = document.querySelectorAll("#categoryTable tr");
+
+    let visibleCount = 0;
+
+    rows.forEach(function(row) {
+
+        let text = row.innerText.toLowerCase();
+
+        if(text.includes(value)) {
+
+            row.style.display = "";
+
+            visibleCount++;
+
+        } else {
+
+            row.style.display = "none";
+
+        }
+
+    });
+
+    if(visibleCount === 0){
+
+        document.getElementById("noResult").style.display = "block";
+
+    } else {
+
+        document.getElementById("noResult").style.display = "none";
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

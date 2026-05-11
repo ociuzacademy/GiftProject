@@ -1,0 +1,1368 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>GIFTIFY — Personalized Gift Store</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    :root{
+      --rose:#c9536a;
+      --rose-dark:#a83852;
+      --cream:#fdf8f4;
+      --blush:#fff1f3;
+      --gold:#d4af37;
+      --white:#ffffff;
+      --dark:#1e1410;
+      --muted:#756862;
+
+      --display:'Cormorant Garamond', serif;
+      --body:'DM Sans', sans-serif;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:var(--body);
+      background:var(--cream);
+      color:var(--dark);
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    img{
+      max-width:100%;
+      display:block;
+    }
+
+    .container{
+      max-width:1200px;
+      margin:auto;
+      padding:0 30px;
+    }
+
+    /* NAVBAR */
+
+    .navbar{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:rgba(255,255,255,0.85);
+      backdrop-filter:blur(15px);
+      border-bottom:1px solid rgba(0,0,0,0.05);
+    }
+
+    .nav-wrapper{
+      height:80px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .logo-icon{
+      width:42px;
+      height:42px;
+      border-radius:50%;
+      background:linear-gradient(135deg,var(--rose),var(--gold));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-size:18px;
+      box-shadow:0 5px 20px rgba(201,83,106,0.35);
+    }
+
+    .logo h2{
+      font-family:var(--display);
+      font-size:32px;
+      font-weight:700;
+    }
+
+    .logo span{
+      color:var(--rose);
+    }
+
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:25px;
+    }
+
+    .nav-links a{
+      font-size:15px;
+      font-weight:500;
+      color:var(--muted);
+      transition:0.3s;
+      position:relative;
+    }
+
+    .nav-links a:hover{
+      color:var(--rose);
+    }
+
+    .nav-links a::after{
+      content:'';
+      position:absolute;
+      width:0%;
+      height:2px;
+      background:var(--rose);
+      left:0;
+      bottom:-5px;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover::after{
+      width:100%;
+    }
+
+    .nav-buttons{
+      display:flex;
+      gap:12px;
+    }
+
+    .btn-login{
+      border:1px solid var(--rose);
+      padding:10px 22px;
+      border-radius:999px;
+      color:var(--rose);
+      background:transparent;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .btn-login:hover{
+      background:var(--rose);
+      color:white;
+    }
+
+    .btn-register{
+      border:none;
+      padding:11px 24px;
+      border-radius:999px;
+      background:linear-gradient(135deg,var(--rose),var(--rose-dark));
+      color:white;
+      cursor:pointer;
+      transition:0.3s;
+      box-shadow:0 8px 24px rgba(201,83,106,0.3);
+    }
+
+    .btn-register:hover{
+      transform:translateY(-2px);
+    }
+
+    /* HERO */
+
+    .hero{
+      padding:100px 0;
+      background:linear-gradient(to bottom,#fff,#fff5f5);
+    }
+
+    .hero-wrapper{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:60px;
+      align-items:center;
+    }
+
+    .hero-tag{
+      display:inline-block;
+      background:#fdecef;
+      color:var(--rose);
+      padding:8px 18px;
+      border-radius:999px;
+      font-size:14px;
+      margin-bottom:24px;
+    }
+
+    .hero-content h1{
+      font-family:var(--display);
+      font-size:72px;
+      line-height:1.1;
+      margin-bottom:25px;
+    }
+
+    .hero-content h1 span{
+      color:var(--rose);
+    }
+
+    .hero-content p{
+      color:var(--muted);
+      font-size:17px;
+      line-height:1.8;
+      margin-bottom:35px;
+      max-width:540px;
+    }
+
+    .hero-buttons{
+      display:flex;
+      gap:18px;
+      margin-bottom:45px;
+    }
+
+    .hero-primary{
+      background:linear-gradient(135deg,var(--rose),var(--rose-dark));
+      color:white;
+      border:none;
+      padding:15px 34px;
+      border-radius:999px;
+      cursor:pointer;
+      font-size:15px;
+      transition:0.3s;
+      box-shadow:0 10px 25px rgba(201,83,106,0.35);
+    }
+
+    .hero-primary:hover{
+      transform:translateY(-3px);
+    }
+
+    .hero-secondary{
+      background:white;
+      border:1px solid #ddd;
+      padding:15px 34px;
+      border-radius:999px;
+      cursor:pointer;
+      font-size:15px;
+      transition:0.3s;
+    }
+
+    .hero-secondary:hover{
+      background:#fafafa;
+    }
+
+    .hero-stats{
+      display:flex;
+      gap:45px;
+    }
+
+    .hero-stats h3{
+      color:var(--rose);
+      font-size:32px;
+      margin-bottom:5px;
+    }
+
+    .hero-stats span{
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .hero-image img{
+      border-radius:30px;
+      box-shadow:0 20px 50px rgba(0,0,0,0.12);
+    }
+
+    /* FEATURES */
+
+    .features{
+      padding:110px 0;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:70px;
+    }
+
+    .section-title span{
+      color:var(--rose);
+      letter-spacing:2px;
+      font-size:14px;
+    }
+
+    .section-title h2{
+      font-family:var(--display);
+      font-size:54px;
+      margin:16px 0;
+    }
+
+    .section-title p{
+      color:var(--muted);
+      max-width:650px;
+      margin:auto;
+      line-height:1.8;
+    }
+
+    .feature-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:30px;
+    }
+
+    .feature-card{
+      background:white;
+      padding:45px 35px;
+      border-radius:24px;
+      text-align:center;
+      transition:0.4s;
+      box-shadow:0 10px 35px rgba(0,0,0,0.05);
+    }
+
+    .feature-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .feature-icon{
+      font-size:48px;
+      margin-bottom:22px;
+    }
+
+    .feature-card h3{
+      margin-bottom:16px;
+      font-size:24px;
+    }
+
+    .feature-card p{
+      color:var(--muted);
+      line-height:1.8;
+    }
+
+    /* GALLERY */
+
+    .gallery{
+      padding:110px 0;
+      background:#fff7f7;
+    }
+
+    .gallery-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:24px;
+    }
+
+    .gallery-card{
+      position:relative;
+      overflow:hidden;
+      border-radius:24px;
+      height:450px;
+    }
+
+    .gallery-card img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:0.5s;
+    }
+
+    .gallery-card:hover img{
+      transform:scale(1.1);
+    }
+
+    .gallery-overlay{
+      position:absolute;
+      inset:0;
+      background:linear-gradient(to top,rgba(0,0,0,0.7),transparent);
+      display:flex;
+      align-items:flex-end;
+      padding:30px;
+    }
+
+    .gallery-overlay h3{
+      color:white;
+      font-size:34px;
+      font-family:var(--display);
+    }
+
+    /* CTA */
+
+    .cta{
+      padding:120px 0;
+      text-align:center;
+    }
+
+    .cta-box{
+      background:linear-gradient(135deg,var(--rose),var(--rose-dark));
+      padding:80px 40px;
+      border-radius:30px;
+      color:white;
+    }
+
+    .cta-box h2{
+      font-family:var(--display);
+      font-size:58px;
+      margin-bottom:20px;
+    }
+
+    .cta-box p{
+      max-width:700px;
+      margin:auto;
+      line-height:1.8;
+      margin-bottom:35px;
+      color:rgba(255,255,255,0.85);
+    }
+
+    .cta-box button{
+      padding:16px 36px;
+      border:none;
+      background:white;
+      color:var(--rose);
+      border-radius:999px;
+      font-size:15px;
+      cursor:pointer;
+      transition:0.3s;
+      font-weight:600;
+    }
+
+    .cta-box button:hover{
+      transform:translateY(-3px);
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#1b1210;
+      color:rgba(255,255,255,0.65);
+      padding:80px 0 30px;
+    }
+
+    .footer-grid{
+      display:grid;
+      grid-template-columns:2fr 1fr 1fr 1fr;
+      gap:40px;
+    }
+
+    .footer-brand h2{
+      font-family:var(--display);
+      color:white;
+      font-size:36px;
+      margin-bottom:18px;
+    }
+
+    .footer-brand span{
+      color:var(--gold);
+    }
+
+    .footer-brand p{
+      max-width:280px;
+      line-height:1.8;
+    }
+
+    .footer-social{
+      display:flex;
+      gap:14px;
+      margin-top:22px;
+    }
+
+    .footer-social a{
+      width:40px;
+      height:40px;
+      border-radius:50%;
+      background:rgba(255,255,255,0.08);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      transition:0.3s;
+    }
+
+    .footer-social a:hover{
+      background:var(--rose);
+    }
+
+    .footer-links h4{
+      color:white;
+      margin-bottom:22px;
+      font-size:18px;
+    }
+
+    .footer-links ul{
+      list-style:none;
+    }
+
+    .footer-links li{
+      margin-bottom:12px;
+    }
+
+    .footer-links a:hover{
+      color:var(--gold);
+    }
+
+    .footer-bottom{
+      margin-top:60px;
+      border-top:1px solid rgba(255,255,255,0.08);
+      padding-top:25px;
+      display:flex;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:15px;
+      font-size:14px;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:992px){
+
+      .hero-wrapper,
+      .feature-grid,
+      .gallery-grid,
+      .footer-grid{
+        grid-template-columns:1fr;
+      }
+
+      .hero-content h1{
+        font-size:52px;
+      }
+
+      .hero{
+        text-align:center;
+      }
+
+      .hero-buttons,
+      .hero-stats{
+        justify-content:center;
+      }
+
+      .hero-content p{
+        margin:auto auto 35px;
+      }
+
+      .nav-links{
+        display:none;
+      }
+
+    }
+
+    @media(max-width:600px){
+
+      .hero-content h1{
+        font-size:42px;
+      }
+
+      .section-title h2,
+      .cta-box h2{
+        font-size:38px;
+      }
+
+      .hero-buttons{
+        flex-direction:column;
+      }
+
+      .hero-stats{
+        flex-direction:column;
+        gap:20px;
+      }
+
+      .nav-buttons{
+        display:none;
+      }
+
+    }
+    .message-container{
+    position:fixed;
+    top:100px;
+    right:20px;
+    z-index:9999;
+    width:350px;
+}
+
+.custom-message{
+    padding:16px 20px;
+    margin-bottom:15px;
+    border-radius:14px;
+    color:white;
+    font-size:14px;
+    font-weight:500;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    animation:slideIn 0.4s ease;
+}
+
+.custom-message.success{
+    background:linear-gradient(135deg,#28a745,#20c997);
+}
+
+.custom-message.error{
+    background:linear-gradient(135deg,#dc3545,#ff6b6b);
+}
+
+.custom-message.warning{
+    background:linear-gradient(135deg,#ffc107,#ff9800);
+    color:#222;
+}
+
+.close-btn{
+    margin-left:15px;
+    cursor:pointer;
+    font-size:18px;
+}
+
+@keyframes slideIn{
+
+    from{
+        transform:translateX(100%);
+        opacity:0;
+    }
+
+    to{
+        transform:translateX(0);
+        opacity:1;
+    }
+
+}
+    /* DROPDOWN */
+
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropbtn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 8px 0;
+      font-family: var(--body);
+      transition: 0.3s;
+      position: relative;
+    }
+
+    .dropbtn:hover {
+      color: var(--rose);
+    }
+
+    .dropbtn::after {
+      content: '';
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      background: var(--rose);
+      left: 0;
+      bottom: -5px;
+      transition: 0.3s;
+    }
+
+    .dropdown:hover .dropbtn::after {
+      width: 100%;
+    }
+
+    .dropdown-content {
+      position: absolute;
+      top: 45px;
+      left: 0;
+      min-width: 220px;
+      background: white;
+      border-radius: 18px;
+      padding: 10px 0;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: 0.3s ease;
+      z-index: 999;
+    }
+
+    .dropdown-content a {
+      display: block;
+      padding: 14px 20px;
+      color: var(--dark);
+      font-size: 14px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .dropdown-content a:hover {
+      background: #fff1f3;
+      color: var(--rose);
+      padding-left: 28px;
+    }
+
+    .dropdown:hover .dropdown-content {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .notification-bell{
+
+    position:relative;
+
+    font-size:26px;
+
+    text-decoration:none;
+
+    margin-right:15px;
+}
+
+.notification-count{
+
+    position:absolute;
+
+    top:-8px;
+
+    right:-10px;
+
+    background:red;
+
+    color:white;
+
+    width:22px;
+
+    height:22px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:12px;
+
+    font-weight:700;
+}
+/* MOBILE MENU */
+
+.menu-toggle{
+
+    display:none;
+
+    font-size:32px;
+
+    cursor:pointer;
+
+    color:var(--rose);
+}
+
+/* TABLET */
+
+@media(max-width:992px){
+
+    .menu-toggle{
+
+        display:block;
+    }
+
+    .nav-links{
+
+        position:absolute;
+
+        top:80px;
+
+        left:0;
+
+        width:100%;
+
+        background:white;
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        padding:25px 30px;
+
+        gap:20px;
+
+        display:none;
+
+        box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .nav-links.active{
+
+        display:flex;
+    }
+
+    .nav-buttons{
+
+        display:none;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+    .container{
+
+        padding:0 18px;
+    }
+
+    .hero{
+
+        padding:70px 0;
+    }
+
+    .hero-content h1{
+
+        font-size:38px;
+
+        line-height:1.2;
+    }
+
+    .hero-content p{
+
+        font-size:15px;
+    }
+
+    .hero-buttons{
+
+        width:100%;
+
+        flex-direction:column;
+    }
+
+    .hero-primary,
+    .hero-secondary{
+
+        width:100%;
+    }
+
+    .feature-card{
+
+        padding:35px 25px;
+    }
+
+    .gallery-card{
+
+        height:320px;
+    }
+
+    .cta-box{
+
+        padding:60px 25px;
+    }
+
+    .cta-box h2{
+
+        font-size:34px;
+    }
+
+    .footer-bottom{
+
+        text-align:center;
+
+        justify-content:center;
+    }
+}
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+  <div class="container nav-wrapper">
+
+    <div class="logo">
+
+      <div class="logo-icon">
+        🎁
+      </div>
+
+      <h2>
+    GIFT<span>IFY</span> | User Dashboard
+</h2>
+<div class="menu-toggle" onclick="toggleMenu()">
+
+          ☰
+
+        </div>
+    </div>
+
+
+      <div class="nav-links" id="mobileMenu">
+
+    <a href="{% url 'user_index' %}">
+        Home
+    </a>
+
+    <a href="{% url 'user_about' %}">
+        About
+    </a>
+
+    <a href="{% url 'view_categories' %}">
+        Products
+    </a>
+
+    <a href="{% url 'view_wishlist' %}">
+        Wishlist
+    </a>
+
+    <a href="{% url 'view_cart' %}">
+        Cart
+    </a>
+
+    <a href="{% url 'my_orders' %}">
+        My Orders
+    </a>
+
+    <a href="{% url 'view_profile' %}">
+        Profile
+    </a>
+
+    <!-- REMINDERS -->
+
+    <div class="dropdown">
+
+        <button class="dropbtn">
+
+            Reminders ▾
+
+        </button>
+
+        <div class="dropdown-content">
+
+            <a href="{% url 'add_reminder' %}">
+
+                Add Reminder
+
+            </a>
+
+            <a href="{% url 'my_reminders' %}">
+
+                My Reminders
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- FEEDBACKS -->
+
+    <div class="dropdown">
+
+        <button class="dropbtn">
+
+            Feedbacks ▾
+
+        </button>
+
+        <div class="dropdown-content">
+
+            <a href="{% url 'add_site_feedback' %}">
+
+                Add Feedback
+
+            </a>
+
+            <a href="{% url 'my_site_feedbacks' %}">
+
+                My Feedbacks
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- NOTIFICATIONS -->
+
+    <a href="{% url 'my_notifications' %}"
+       class="notification-bell">
+
+        🔔
+
+        {% if reminder_unread_count > 0 %}
+
+        <span class="notification-count">
+
+            {{ reminder_unread_count }}
+
+        </span>
+
+        {% endif %}
+
+    </a>
+
+    <!-- LOGOUT -->
+
+    <a href="{% url 'logout' %}"
+       class="logout-btn">
+
+        Logout
+
+    </a>
+
+</div>
+
+  </div>
+
+</nav>
+<!-- DJANGO MESSAGES -->
+
+{% if messages %}
+
+<div class="message-container">
+
+    {% for message in messages %}
+
+        <div class="custom-message {{ message.tags }}">
+
+            {{ message }}
+
+            <span class="close-btn"
+                  onclick="this.parentElement.style.display='none';">
+
+                &times;
+
+            </span>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+{% endif %}
+{% block content %}
+<!-- HERO -->
+
+<section class="hero">
+
+  <div class="container hero-wrapper">
+
+    <div class="hero-content">
+
+      <span class="hero-tag">
+        ✨ Personalized Gifts For Every Occasion
+      </span>
+
+      <h1>
+        Make Every Gift <br>
+        <span>Feel Truly Special</span>
+      </h1>
+
+      <p>
+        Discover beautifully curated gifts, customized surprises,
+        and unforgettable moments crafted for birthdays,
+        anniversaries, weddings, and every celebration.
+      </p>
+
+      <div class="hero-buttons">
+
+        <button class="hero-primary">
+          Explore Gifts
+        </button>
+
+        <button class="hero-secondary">
+          Create Wishlist
+        </button>
+
+      </div>
+
+      <div class="hero-stats">
+
+        <div>
+          <h3>10K+</h3>
+          <span>Happy Customers</span>
+        </div>
+
+        <div>
+          <h3>5K+</h3>
+          <span>Premium Gifts</span>
+        </div>
+
+        <div>
+          <h3>99%</h3>
+          <span>Positive Reviews</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img src="{% static 'images/about.png' %}" alt="Gift Image">
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="features">
+
+  <div class="container">
+
+    <div class="section-title">
+
+      <span>WHY CHOOSE US</span>
+
+      <h2>
+        Crafted With Elegance
+      </h2>
+
+      <p>
+        We combine creativity, personalization,
+        and premium quality to create unforgettable gifting experiences.
+      </p>
+
+    </div>
+
+    <div class="feature-grid">
+
+      <div class="feature-card">
+
+        <div class="feature-icon">
+          🎨
+        </div>
+
+        <h3>
+          Personalized Gifts
+        </h3>
+
+        <p>
+          Add names, custom messages, and memorable photos to every gift.
+        </p>
+
+      </div>
+
+      <div class="feature-card">
+
+        <div class="feature-icon">
+          💖
+        </div>
+
+        <h3>
+          Wishlist Feature
+        </h3>
+
+        <p>
+          Save your favorite products and purchase them anytime with ease.
+        </p>
+
+      </div>
+
+      <div class="feature-card">
+
+        <div class="feature-icon">
+          ⏰
+        </div>
+
+        <h3>
+          Reminder System
+        </h3>
+
+        <p>
+          Never miss birthdays, anniversaries, and special moments again.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section class="gallery">
+
+  <div class="container">
+
+    <div class="section-title">
+
+      <span>POPULAR COLLECTIONS</span>
+
+      <h2>
+        Trending Gift Collections
+      </h2>
+
+    </div>
+
+    <div class="gallery-grid">
+
+      <div class="gallery-card">
+
+        <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=1200">
+
+        <div class="gallery-overlay">
+          <h3>Birthday Gifts</h3>
+        </div>
+
+      </div>
+
+      <div class="gallery-card">
+
+        <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?q=80&w=1200">
+
+        <div class="gallery-overlay">
+          <h3>Anniversary Gifts</h3>
+        </div>
+
+      </div>
+
+      <div class="gallery-card">
+
+        <img src="https://images.unsplash.com/photo-1481391032119-d89fee407e44?q=80&w=1200">
+
+        <div class="gallery-overlay">
+          <h3>Luxury Collection</h3>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CTA -->
+
+<section class="cta">
+
+  <div class="container">
+
+    <div class="cta-box">
+
+      <h2>
+        Make Someone Smile Today 🎁
+      </h2>
+
+      <p>
+        Surprise your loved ones with beautiful personalized gifts
+        designed to create unforgettable memories.
+      </p>
+
+      <button id="start-shopping-btn">
+        Start Shopping
+    </button>
+    
+
+    </div>
+
+  </div>
+
+</section>
+{% endblock %}
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+
+        <h2>
+          GIFT<span>IFY</span>
+        </h2>
+
+        <p>
+          Thoughtfully curated gifts for every moment
+          and every person you cherish.
+        </p>
+
+        <div class="footer-social">
+
+          <a href="#">📘</a>
+          <a href="#">📸</a>
+          <a href="#">🐦</a>
+          <a href="#">📌</a>
+
+        </div>
+
+      </div>
+
+      <div class="footer-links">
+
+        <h4>Shop</h4>
+
+        <ul>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Best Sellers</a></li>
+          <li><a href="#">Gift Sets</a></li>
+          <li><a href="#">Personalized</a></li>
+        </ul>
+
+      </div>
+
+      <div class="footer-links">
+
+        <h4>Help</h4>
+
+        <ul>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Track Order</a></li>
+        </ul>
+
+      </div>
+
+      <div class="footer-links">
+
+        <h4>Account</h4>
+
+        <ul>
+          <li><a href="#">Login</a></li>
+          <li><a href="#">Register</a></li>
+          <li><a href="#">Wishlist</a></li>
+          <li><a href="#">Gift Cards</a></li>
+        </ul>
+
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+      <span>
+        © 2026 GIFTIFY | All Rights Reserved
+      </span>
+
+      <span>
+        Privacy Policy • Terms of Use
+      </span>
+
+    </div>
+
+  </div>
+
+</footer>
+
+<script>
+    document.getElementById("start-shopping-btn").onclick = function() {
+        window.location.href = "{% url 'register' %}";
+    };
+</script>
+<script>
+
+function toggleMenu(){
+
+    document.getElementById(
+        'mobileMenu'
+    ).classList.toggle('active');
+
+}
+
+</script>
+</body>
+</html>

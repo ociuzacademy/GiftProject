@@ -1,0 +1,113 @@
+{% extends 'admin/admin_index.html' %}
+
+{% block content %}
+
+<style>
+
+.reply-section{
+    padding:80px 0;
+    background:#fff7f8;
+    min-height:100vh;
+}
+
+.reply-container{
+    max-width:900px;
+    margin:auto;
+}
+
+.reply-card{
+    background:white;
+    padding:40px;
+    border-radius:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.reply-card h2{
+    margin-bottom:30px;
+    color:#1e1410;
+}
+
+.review-box{
+    background:#fff7f8;
+    padding:25px;
+    border-radius:20px;
+    margin-bottom:30px;
+}
+
+.form-control{
+    width:100%;
+    padding:18px;
+    border-radius:14px;
+    border:1px solid #ddd;
+    margin-bottom:25px;
+    resize:none;
+}
+
+.reply-btn{
+    padding:16px 28px;
+    border:none;
+    background:#c9536a;
+    color:white;
+    border-radius:14px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+</style>
+
+<section class="reply-section">
+
+    <div class="container reply-container">
+
+        <div class="reply-card">
+
+            <h2>
+
+                Reply Review
+
+            </h2>
+
+            <div class="review-box">
+
+                <strong>User:</strong>
+                {{ review.user.name }}
+
+                <br><br>
+
+                <strong>Product:</strong>
+                {{ review.gift.gift_name }}
+
+                <br><br>
+
+                <strong>Review:</strong>
+                {{ review.review }}
+
+            </div>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <textarea name="admin_reply"
+                          rows="6"
+                          class="form-control"
+                          placeholder="Write reply..."
+                          required>{{ review.admin_reply }}</textarea>
+
+                <button type="submit"
+                        class="reply-btn">
+
+                    Submit Reply
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

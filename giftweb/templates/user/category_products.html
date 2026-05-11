@@ -1,0 +1,573 @@
+{% extends 'user/user_index.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<style>
+
+.products-section{
+    padding:80px 0;
+    background:#fff7f8;
+    min-height:100vh;
+}
+
+.products-container{
+    max-width:1400px;
+    margin:auto;
+}
+
+/* CATEGORY BANNER */
+
+.category-banner{
+    position:relative;
+    height:320px;
+    border-radius:30px;
+    overflow:hidden;
+    margin-bottom:50px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.12);
+}
+
+.category-banner img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.banner-overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.45);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:60px;
+    color:white;
+}
+
+.banner-overlay h2{
+    font-size:52px;
+    margin-bottom:15px;
+}
+
+.banner-overlay p{
+    max-width:700px;
+    line-height:1.8;
+    font-size:17px;
+}
+
+/* SEARCH */
+
+.search-box{
+    margin-bottom:45px;
+}
+
+.search-input{
+    width:100%;
+    padding:18px 22px;
+    border:1px solid #ddd;
+    border-radius:16px;
+    outline:none;
+    font-size:15px;
+    background:white;
+    transition:0.3s;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+.search-input:focus{
+    border-color:#c9536a;
+    box-shadow:0 0 0 4px rgba(201,83,106,0.12);
+}
+
+/* PRODUCT GRID */
+
+.product-grid{
+    display:grid;
+    gap:35px;
+}
+
+/* PRODUCT CARD */
+
+.product-card{
+    background:white;
+    border-radius:28px;
+    overflow:hidden;
+    box-shadow:0 12px 35px rgba(0,0,0,0.08);
+    transition:0.4s;
+    display:grid;
+    grid-template-columns:420px 1fr;
+    align-items:center;
+}
+
+.product-card:hover{
+    transform:translateY(-8px);
+}
+
+/* IMAGE */
+
+.image-wrapper{
+    position:relative;
+    width:100%;
+    height:100%;
+    min-height:380px;
+    overflow:hidden;
+}
+
+.product-image{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:0.4s;
+}
+
+.product-card:hover .product-image{
+    transform:scale(1.05);
+}
+
+/* WISHLIST */
+
+.wishlist-icon{
+    position:absolute;
+    top:18px;
+    right:18px;
+    z-index:10;
+}
+
+.wishlist-btn{
+    width:55px;
+    height:55px;
+    background:white;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-decoration:none;
+    font-size:30px;
+    color:#bbb;
+    box-shadow:0 5px 15px rgba(0,0,0,0.15);
+    transition:0.3s;
+}
+
+.wishlist-btn:hover{
+    transform:scale(1.12);
+}
+
+.wishlist-btn.active{
+    color:#e63946;
+}
+
+/* CONTENT */
+
+.product-content{
+    padding:40px;
+}
+
+.product-category{
+    color:#c9536a;
+    font-weight:700;
+    margin-bottom:12px;
+    text-transform:uppercase;
+    font-size:14px;
+}
+
+.product-title{
+    font-size:38px;
+    margin-bottom:18px;
+    color:#1e1410;
+    font-weight:700;
+}
+
+.product-description{
+    color:#777;
+    line-height:1.9;
+    margin-bottom:28px;
+    font-size:15px;
+}
+
+/* PRICE */
+
+.product-footer{
+    display:flex;
+    align-items:center;
+    gap:30px;
+    margin-bottom:30px;
+}
+
+.product-price{
+    font-size:34px;
+    font-weight:700;
+    color:#c9536a;
+}
+
+.stock{
+    color:green;
+    font-weight:600;
+    font-size:16px;
+}
+
+/* BUTTON */
+
+.details-btn{
+    display:inline-block;
+    padding:16px 34px;
+    background:linear-gradient(135deg,#c9536a,#a83852);
+    color:white;
+    text-decoration:none;
+    border-radius:14px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.details-btn:hover{
+    transform:translateY(-3px);
+}
+
+/* PAGINATION */
+
+.pagination{
+    margin-top:60px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+}
+
+.pagination a{
+    padding:12px 24px;
+    background:#c9536a;
+    color:white;
+    text-decoration:none;
+    border-radius:10px;
+    font-weight:600;
+}
+
+.pagination span{
+    font-weight:600;
+}
+
+/* EMPTY */
+
+.empty-box{
+    background:white;
+    padding:80px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.empty-box h3{
+    color:#777;
+}
+
+/* NO RESULT */
+
+.no-result{
+    display:none;
+    text-align:center;
+    margin-top:40px;
+    color:#999;
+    font-size:20px;
+    font-weight:600;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:992px){
+
+    .product-card{
+        grid-template-columns:1fr;
+    }
+
+    .image-wrapper{
+        min-height:280px;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .banner-overlay{
+        padding:30px;
+    }
+
+    .banner-overlay h2{
+        font-size:36px;
+    }
+
+    .product-content{
+        padding:30px;
+    }
+
+    .product-title{
+        font-size:30px;
+    }
+
+}
+
+</style>
+
+<section class="products-section">
+
+    <div class="container products-container">
+
+        <!-- CATEGORY BANNER -->
+
+        <div class="category-banner">
+
+            <img src="{{ category.category_image.url }}">
+
+            <div class="banner-overlay">
+
+                <h2>
+
+                    {{ category.category_name }}
+
+                </h2>
+
+                <p>
+
+                    {{ category.description }}
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- AUTO SEARCH -->
+
+        <div class="search-box">
+
+            <input type="text"
+                   id="searchInput"
+                   class="search-input"
+                   placeholder="Search Products Automatically...">
+
+        </div>
+
+        <!-- PRODUCTS -->
+
+        {% if gifts %}
+
+        <div class="product-grid"
+             id="productGrid">
+
+            {% for gift in gifts %}
+
+            <div class="product-card searchable-card">
+
+                <!-- IMAGE -->
+
+                <div class="image-wrapper">
+
+                    <!-- WISHLIST -->
+
+                    <div class="wishlist-icon">
+
+                        {% if gift.id in wishlist_gift_ids %}
+
+                        <a href="{% url 'remove_wishlist' gift.id %}"
+                           class="wishlist-btn active">
+
+                            ♥
+
+                        </a>
+
+                        {% else %}
+
+                        <a href="{% url 'add_wishlist' gift.id %}"
+                           class="wishlist-btn">
+
+                            ♥
+
+                        </a>
+
+                        {% endif %}
+
+                    </div>
+
+                    <!-- PRODUCT IMAGE -->
+
+                    {% with gift.gift_images.first as image %}
+
+                        {% if image %}
+
+                        <img src="{{ image.image.url }}"
+                             class="product-image">
+
+                        {% else %}
+
+                        <img src="{% static 'images/no-image.png' %}"
+                             class="product-image">
+
+                        {% endif %}
+
+                    {% endwith %}
+
+                </div>
+
+                <!-- CONTENT -->
+
+                <div class="product-content">
+
+                    <div class="product-category">
+
+                        {{ gift.category.category_name }}
+
+                    </div>
+
+                    <h3 class="product-title">
+
+                        {{ gift.gift_name }}
+
+                    </h3>
+
+                    <p class="product-description">
+
+                        {{ gift.description|truncatewords:30 }}
+
+                    </p>
+
+                    <div class="product-footer">
+
+                        <div class="product-price">
+
+                            ₹ {{ gift.price }}
+
+                        </div>
+
+                        <div class="stock">
+
+                            Stock:
+                            {{ gift.stock }}
+
+                        </div>
+
+                    </div>
+
+                    <a href="{% url 'product_details' gift.id %}"
+                       class="details-btn">
+
+                        View Details
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- NO RESULT -->
+
+        <div class="no-result"
+             id="noResult">
+
+            No Matching Products Found
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-box">
+
+            <h3>
+                No Products Available
+            </h3>
+
+        </div>
+
+        {% endif %}
+
+        <!-- PAGINATION -->
+
+        <div class="pagination">
+
+            {% if gifts.has_previous %}
+
+            <a href="?page={{ gifts.previous_page_number }}">
+
+                Previous
+
+            </a>
+
+            {% endif %}
+
+            <span>
+
+                Page {{ gifts.number }}
+                of
+                {{ gifts.paginator.num_pages }}
+
+            </span>
+
+            {% if gifts.has_next %}
+
+            <a href="?page={{ gifts.next_page_number }}">
+
+                Next
+
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- AUTO SEARCH -->
+
+<script>
+
+document.getElementById("searchInput").addEventListener("keyup", function(){
+
+    let value =
+    this.value.toLowerCase();
+
+    let cards =
+    document.querySelectorAll(".searchable-card");
+
+    let visibleCount = 0;
+
+    cards.forEach(function(card){
+
+        let text =
+        card.innerText.toLowerCase();
+
+        if(text.includes(value)){
+
+            card.style.display = "grid";
+
+            visibleCount++;
+
+        }
+
+        else{
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+    if(visibleCount === 0){
+
+        document.getElementById("noResult").style.display = "block";
+
+    }
+
+    else{
+
+        document.getElementById("noResult").style.display = "none";
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

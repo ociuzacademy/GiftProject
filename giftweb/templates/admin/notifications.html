@@ -1,0 +1,235 @@
+{% extends 'admin/admin_index.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<style>
+
+.notification-section{
+    padding:60px 0;
+    background:#fff7f8;
+    min-height:100vh;
+}
+
+.notification-container{
+    max-width:1100px;
+    margin:auto;
+}
+
+.notification-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:40px;
+}
+
+.notification-header h2{
+    font-size:42px;
+    color:#1e1410;
+}
+
+.mark-btn{
+    background:#c9536a;
+    color:white;
+    padding:14px 22px;
+    border-radius:14px;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.notification-grid{
+    display:grid;
+    gap:25px;
+}
+
+.notification-card{
+    background:white;
+    border-radius:25px;
+    padding:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    border-left:6px solid #c9536a;
+}
+
+.read{
+    opacity:0.7;
+    border-left:6px solid #ccc;
+}
+
+.notification-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+.notification-title{
+    font-size:24px;
+    font-weight:700;
+    color:#1e1410;
+}
+
+.badge{
+    padding:8px 14px;
+    border-radius:30px;
+    color:white;
+    font-size:12px;
+    font-weight:600;
+}
+
+.unread{
+    background:red;
+}
+
+.read-badge{
+    background:#4caf50;
+}
+
+.notification-message{
+    color:#666;
+    line-height:1.8;
+    margin-bottom:20px;
+}
+
+.notification-time{
+    color:#999;
+    font-size:14px;
+}
+
+.read-btn{
+    margin-top:20px;
+    display:inline-block;
+    background:#1e1410;
+    color:white;
+    padding:12px 18px;
+    border-radius:12px;
+    text-decoration:none;
+}
+
+.empty-box{
+    text-align:center;
+    background:white;
+    padding:60px;
+    border-radius:30px;
+}
+
+</style>
+
+<section class="notification-section">
+
+    <div class="container notification-container">
+
+        <!-- HEADER -->
+
+        <div class="notification-header">
+
+            <h2>
+
+                Notifications
+
+                {% if unread_count > 0 %}
+
+                ({{ unread_count }})
+
+                {% endif %}
+
+            </h2>
+
+            {% if unread_count > 0 %}
+
+            <a href="{% url 'mark_all_notifications_read' %}"
+               class="mark-btn">
+
+                Mark All As Read
+
+            </a>
+
+            {% endif %}
+
+        </div>
+
+        <!-- NOTIFICATIONS -->
+
+        <div class="notification-grid">
+
+            {% for notification in notifications %}
+
+            <div class="notification-card
+                        {% if notification.is_read %}
+                        read
+                        {% endif %}">
+
+                <div class="notification-top">
+
+                    <div class="notification-title">
+
+                        {{ notification.title }}
+
+                    </div>
+
+                    {% if notification.is_read %}
+
+                    <span class="badge read-badge">
+
+                        Read
+
+                    </span>
+
+                    {% else %}
+
+                    <span class="badge unread">
+
+                        Unread
+
+                    </span>
+
+                    {% endif %}
+
+                </div>
+
+                <div class="notification-message">
+
+                    {{ notification.message }}
+
+                </div>
+
+                <div class="notification-time">
+
+                    {{ notification.created_at }}
+
+                </div>
+
+                {% if not notification.is_read %}
+
+                <a href="{% url 'mark_notification_read' notification.id %}"
+                   class="read-btn">
+
+                    Mark As Read
+
+                </a>
+
+                {% endif %}
+
+            </div>
+
+            {% empty %}
+
+            <div class="empty-box">
+
+                <h3>
+
+                    No Notifications Found
+
+                </h3>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,632 @@
+{% extends 'admin/admin_index.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<style>
+    .gifts-section {
+        padding: 80px 0;
+        background: linear-gradient(to bottom, #fff, #fff5f5);
+        min-height: 100vh;
+    }
+
+    .gifts-container {
+        max-width: 1400px;
+        margin: auto;
+    }
+
+    .gifts-title {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .gifts-title h2 {
+        font-size: 42px;
+        color: #1e1410;
+        margin-bottom: 10px;
+    }
+
+    .gifts-title p {
+        color: #777;
+    }
+
+    /* SEARCH */
+
+    .search-box {
+        margin-bottom: 30px;
+    }
+
+    .search-box form {
+        display: flex;
+        gap: 15px;
+    }
+
+    .search-box input {
+        flex: 1;
+        padding: 15px;
+        border: 1px solid #ddd;
+        border-radius: 14px;
+        outline: none;
+    }
+
+    .search-box button {
+        padding: 15px 25px;
+        border: none;
+        background: #c9536a;
+        color: white;
+        border-radius: 14px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    /* TABLE */
+
+    .table-wrapper {
+        background: white;
+        border-radius: 25px;
+        overflow: hidden;
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.08);
+    }
+
+    .gifts-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .gifts-table thead {
+        background: linear-gradient(135deg, #c9536a, #a83852);
+        color: white;
+    }
+
+    .gifts-table th,
+    .gifts-table td {
+        padding: 20px;
+        text-align: left;
+    }
+
+    .gifts-table tr {
+        border-bottom: 1px solid #f1f1f1;
+    }
+
+    .gifts-table tr:hover {
+        background: #fff7f7;
+    }
+
+    /* IMAGE SLIDER */
+
+    .slider-container {
+        position: relative;
+        width: 180px;
+    }
+
+    .slider-image {
+        width: 180px;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 18px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+    }
+
+    .slider-buttons {
+        margin-top: 10px;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .slider-buttons button {
+        width: 35px;
+        height: 35px;
+        border: none;
+        border-radius: 50%;
+        background: #c9536a;
+        color: white;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    /* STATUS */
+
+    .status-active {
+        color: green;
+        font-weight: 600;
+    }
+
+    .status-inactive {
+        color: red;
+        font-weight: 600;
+    }
+
+    /* ACTION BUTTONS */
+
+    .action-buttons {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .action-btn {
+        padding: 10px 18px;
+        border-radius: 10px;
+        text-decoration: none;
+        color: white;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .edit-btn {
+        background: #0d6efd;
+    }
+
+    .delete-btn {
+        background: #dc3545;
+    }
+
+    /* PAGINATION */
+
+    .pagination {
+        margin-top: 30px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .pagination a {
+        padding: 12px 20px;
+        background: #c9536a;
+        color: white;
+        text-decoration: none;
+        border-radius: 10px;
+    }
+
+    .pagination span {
+        font-weight: 600;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:1200px) {
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .gifts-table {
+            min-width: 1400px;
+        }
+
+    }
+
+    @media(max-width:768px) {
+
+        .search-box form {
+            flex-direction: column;
+        }
+
+    }
+
+    .search-input {
+        width: 100%;
+        padding: 15px 20px;
+        border: 1px solid #ddd;
+        border-radius: 14px;
+        outline: none;
+        background: white;
+        transition: 0.3s;
+        font-size: 15px;
+    }
+
+    .search-input:focus {
+        border-color: #c9536a;
+        box-shadow: 0 0 0 4px rgba(201, 83, 106, 0.1);
+    }
+</style>
+
+<section class="gifts-section">
+
+    <div class="container gifts-container">
+
+        <!-- TITLE -->
+
+        <div class="gifts-title">
+
+            <h2>
+                View Gifts
+            </h2>
+
+            <p>
+                Manage all premium gift collections
+            </p>
+
+        </div>
+
+        <!-- SEARCH -->
+
+        <!-- AUTO SEARCH -->
+
+        <div class="search-box">
+
+            <input type="text" id="searchInput" placeholder="Search Gifts Automatically..." class="search-input">
+
+        </div>
+
+        <!-- TABLE -->
+
+        <div class="table-wrapper">
+
+            <table class="gifts-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>#</th>
+
+                        <th>Images</th>
+
+                        <th>Gift Name</th>
+
+                        <th>Category</th>
+
+                        <th>Price</th>
+
+                        <th>Stock</th>
+
+                        <th>Delivery Date</th>
+
+                        <th>Personalized</th>
+
+                        <th>Status</th>
+
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="giftTable">
+
+                    {% for gift in gifts %}
+
+                    <tr>
+
+                        <!-- NUMBER -->
+
+                        <td>
+
+                            {{ forloop.counter }}
+
+                        </td>
+
+                        <!-- IMAGE SLIDER -->
+
+                        <td>
+
+                            <div class="slider-container">
+
+                                {% for image in gift.gift_images.all %}
+
+                                <img src="{{ image.image.url }}" class="slider-image gift-{{ gift.id }}" {% if not forloop.first %}style="display:none;"{% endif %}>
+
+                                {% endfor %}
+
+                                <div class="slider-buttons">
+
+                                    <button type="button" onclick="prevImage('{{ gift.id }}')">
+
+                                        ‹
+
+                                    </button>
+
+                                    <button type="button" onclick="nextImage('{{ gift.id }}')">
+
+                                        ›
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+                        <!-- NAME -->
+
+                        <td>
+
+                            <strong>
+
+                                {{ gift.gift_name }}
+
+                            </strong>
+
+                        </td>
+
+                        <!-- CATEGORY -->
+
+                        <td>
+
+                            {{ gift.category.category_name }}
+
+                        </td>
+
+                        <!-- PRICE -->
+
+                        <td>
+
+                            ₹ {{ gift.price }}
+
+                        </td>
+
+                        <!-- STOCK -->
+
+                        <td>
+
+                            {{ gift.stock }}
+
+                        </td>
+
+                        <!-- DELIVERY DATE -->
+
+                        <td>
+
+                            {% if gift.delivery_date %}
+
+                            {{ gift.delivery_date|date:'F d, Y' }}
+
+                            {% else %}
+
+                            -
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+    {% if gift.is_personalized %}
+
+    <span class="status-active">✔ Yes</span>
+
+    {% else %}
+
+    <span class="status-inactive">✘ No</span>
+
+    {% endif %}
+
+</td>
+
+                        <!-- STATUS -->
+
+                        <td>
+
+                            {% if gift.status == 'ACTIVE' %}
+
+                            <span class="status-active">
+
+                                ACTIVE
+
+                            </span>
+
+                            {% else %}
+
+                            <span class="status-inactive">
+
+                                INACTIVE
+
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <!-- ACTION -->
+
+                        <td>
+
+                            <div class="action-buttons">
+
+                                <a href="{% url 'edit_gift' gift.id %}" class="action-btn edit-btn">
+
+                                    Edit
+
+                                </a>
+
+                                <a href="{% url 'delete_gift' gift.id %}" class="action-btn delete-btn"
+                                    onclick="return confirm('Are you sure to delete this gift?')">
+
+                                    Delete
+
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="8" style="text-align:center;padding:40px;">
+
+                            No Gifts Found
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+            <div id="noResult" style="display:none;
+            text-align:center;
+            padding:30px;
+            color:#999;
+            font-size:18px;
+            font-weight:600;">
+
+                No Matching Gifts Found
+
+            </div>
+
+        </div>
+
+        <!-- PAGINATION -->
+
+        <div class="pagination">
+
+            {% if gifts.has_previous %}
+
+            <a href="?page={{ gifts.previous_page_number }}">
+
+                Previous
+
+            </a>
+
+            {% endif %}
+
+            <span>
+
+                Page {{ gifts.number }}
+                of
+                {{ gifts.paginator.num_pages }}
+
+            </span>
+
+            {% if gifts.has_next %}
+
+            <a href="?page={{ gifts.next_page_number }}">
+
+                Next
+
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- IMAGE SLIDER SCRIPT -->
+
+<script>
+
+    const currentIndexes = {};
+
+    function showImage(giftId, index) {
+
+        const images =
+            document.querySelectorAll(`.gift-${giftId}`);
+
+        images.forEach((img, i) => {
+
+            img.style.display =
+                i === index ? 'block' : 'none';
+
+        });
+
+    }
+
+    function nextImage(giftId) {
+
+        const images =
+            document.querySelectorAll(`.gift-${giftId}`);
+
+        if (currentIndexes[giftId] === undefined) {
+
+            currentIndexes[giftId] = 0;
+
+        }
+
+        currentIndexes[giftId]++;
+
+        if (currentIndexes[giftId] >= images.length) {
+
+            currentIndexes[giftId] = 0;
+
+        }
+
+        showImage(giftId, currentIndexes[giftId]);
+
+    }
+
+    function prevImage(giftId) {
+
+        const images =
+            document.querySelectorAll(`.gift-${giftId}`);
+
+        if (currentIndexes[giftId] === undefined) {
+
+            currentIndexes[giftId] = 0;
+
+        }
+
+        currentIndexes[giftId]--;
+
+        if (currentIndexes[giftId] < 0) {
+
+            currentIndexes[giftId] =
+                images.length - 1;
+
+        }
+
+        showImage(giftId, currentIndexes[giftId]);
+
+    }
+
+
+</script>
+<script>
+
+    document.getElementById("searchInput").addEventListener("keyup", function () {
+
+        let value = this.value.toLowerCase();
+
+        let rows = document.querySelectorAll("#giftTable tr");
+
+        let visibleCount = 0;
+
+        rows.forEach(function (row) {
+
+            let text = row.innerText.toLowerCase();
+
+            if (text.includes(value)) {
+
+                row.style.display = "";
+
+                visibleCount++;
+
+            }
+
+            else {
+
+                row.style.display = "none";
+
+            }
+
+        });
+
+        if (visibleCount === 0) {
+
+            document.getElementById("noResult").style.display = "block";
+
+        }
+
+        else {
+
+            document.getElementById("noResult").style.display = "none";
+
+        }
+
+    });
+
+</script>
+{% endblock %}

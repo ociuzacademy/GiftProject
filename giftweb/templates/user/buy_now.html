@@ -1,0 +1,372 @@
+{% extends 'user/user_index.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<style>
+
+.buy-section{
+    padding:80px 0;
+    background:#fff7f8;
+    min-height:100vh;
+}
+
+.buy-container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.buy-card{
+    background:white;
+    border-radius:35px;
+    padding:45px;
+    box-shadow:0 12px 35px rgba(0,0,0,0.08);
+
+    display:grid;
+    grid-template-columns:420px 1fr;
+    gap:45px;
+}
+
+.buy-image{
+    width:100%;
+    height:500px;
+    object-fit:cover;
+    border-radius:25px;
+}
+
+.buy-content h2{
+    font-size:42px;
+    margin-bottom:18px;
+    color:#1e1410;
+}
+
+.buy-price{
+    font-size:38px;
+    color:#c9536a;
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+.buy-description{
+    color:#666;
+    line-height:1.9;
+    margin-bottom:30px;
+}
+
+.personalized-box{
+    background:#fff7f8;
+    padding:25px;
+    border-radius:20px;
+    margin-bottom:30px;
+}
+
+.input-box{
+    margin-bottom:20px;
+}
+
+.input-box label{
+    display:block;
+    margin-bottom:10px;
+    font-weight:600;
+}
+
+.input-box input,
+.input-box textarea{
+    width:100%;
+    padding:14px;
+    border-radius:14px;
+    border:1px solid #ddd;
+}
+
+.quantity-section{
+    margin-bottom:30px;
+}
+
+.quantity-title{
+    font-size:18px;
+    margin-bottom:15px;
+    font-weight:600;
+}
+
+.quantity-box{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.qty-btn{
+    width:45px;
+    height:45px;
+    border:none;
+    background:#c9536a;
+    color:white;
+    border-radius:50%;
+    font-size:24px;
+    cursor:pointer;
+}
+
+.qty-input{
+    width:80px;
+    height:50px;
+    text-align:center;
+    border:1px solid #ddd;
+    border-radius:14px;
+    font-size:20px;
+    font-weight:700;
+}
+
+.subtotal-box{
+    margin-bottom:30px;
+}
+
+.subtotal-box h3{
+    font-size:28px;
+}
+
+.buy-btn{
+    width:100%;
+    padding:18px;
+    border:none;
+    background:linear-gradient(135deg,#c9536a,#a83852);
+    color:white;
+    border-radius:16px;
+    font-size:18px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+</style>
+
+<section class="buy-section">
+
+    <div class="container buy-container">
+
+        <div class="buy-card">
+
+            <!-- IMAGE -->
+
+            <div>
+
+                {% with gift.gift_images.first as image %}
+
+                    {% if image %}
+
+                    <img src="{{ image.image.url }}"
+                         class="buy-image">
+
+                    {% endif %}
+
+                {% endwith %}
+
+            </div>
+
+            <!-- CONTENT -->
+
+            <div class="buy-content">
+
+                <h2>
+
+                    {{ gift.gift_name }}
+
+                </h2>
+
+                <div class="buy-price">
+
+                    ₹ {{ gift.price }}
+
+                </div>
+
+                <div class="buy-description">
+
+                    {{ gift.description }}
+
+                </div>
+
+                <!-- FIX: enctype must be multipart to send files -->
+                <form method="POST"
+                      action="{% url 'direct_checkout' gift.id %}"
+                      enctype="multipart/form-data">
+
+                    {% csrf_token %}
+
+                    <!-- PERSONALIZED -->
+
+                    {% if gift.is_personalized %}
+
+                    <div class="personalized-box">
+
+                        <h3 style="margin-bottom:20px;">
+
+                            Customize Your Gift
+
+                        </h3>
+
+                        <!-- PHOTO -->
+
+                        <div class="input-box">
+
+                            <label>
+
+                                Upload Photo
+
+                            </label>
+
+                            <input type="file"
+                                   name="uploaded_photo"
+                                   accept="image/*">
+
+                        </div>
+
+                        <!-- MESSAGE -->
+
+                        <div class="input-box">
+
+                            <label>
+
+                                Custom Message
+
+                            </label>
+
+                            <textarea name="custom_message"
+                                      rows="4"></textarea>
+
+                        </div>
+
+                    </div>
+
+                    {% endif %}
+
+                    <!-- Image preview-->
+                     
+
+                    <!-- QUANTITY -->
+
+                    <div class="quantity-section">
+
+                        <div class="quantity-title">
+
+                            Select Quantity
+
+                        </div>
+
+                        <div class="quantity-box">
+
+                            <button type="button"
+                                    class="qty-btn"
+                                    onclick="decreaseQty()">
+
+                                -
+
+                            </button>
+
+                            <input type="number"
+                                   id="quantity"
+                                   name="quantity"
+                                   class="qty-input"
+                                   value="1"
+                                   readonly>
+
+                            <button type="button"
+                                    class="qty-btn"
+                                    onclick="increaseQty()">
+
+                                +
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- SUBTOTAL -->
+
+                    <div class="subtotal-box">
+
+                        <h3>
+
+                            Total:
+                            ₹ <span id="subtotal">
+
+                                {{ gift.price }}
+
+                            </span>
+
+                        </h3>
+
+                    </div>
+
+                    <button type="submit"
+                            class="buy-btn">
+
+                        Proceed To Checkout
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+let quantity = 1;
+
+let price = parseFloat(
+    "{{ gift.price }}"
+);
+
+let stock = parseInt(
+    "{{ gift.stock }}"
+);
+
+function updateSubtotal(){
+
+    document.getElementById(
+        'subtotal'
+    ).innerText = (
+        quantity * price
+    ).toFixed(2);
+
+}
+
+function increaseQty(){
+
+    if(quantity < stock){
+
+        quantity++;
+
+        document.getElementById(
+            'quantity'
+        ).value = quantity;
+
+        updateSubtotal();
+
+    }
+
+}
+
+function decreaseQty(){
+
+    if(quantity > 1){
+
+        quantity--;
+
+        document.getElementById(
+            'quantity'
+        ).value = quantity;
+
+        updateSubtotal();
+
+    }
+
+}
+
+</script>
+
+{% endblock %}
