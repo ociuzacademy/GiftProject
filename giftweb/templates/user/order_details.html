@@ -1,0 +1,574 @@
+{% extends 'user/user_index.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<style>
+
+.details-section{
+    padding:80px 0;
+    background:#fff7f8;
+    min-height:100vh;
+}
+
+.details-container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.details-card{
+    background:white;
+    border-radius:35px;
+    padding:45px;
+    box-shadow:0 12px 35px rgba(0,0,0,0.08);
+}
+
+/* HEADER */
+
+.details-header{
+    margin-bottom:40px;
+}
+
+.details-header h2{
+    font-size:42px;
+    color:#1e1410;
+}
+
+.details-header p{
+    color:#777;
+    margin-top:10px;
+}
+
+/* STATUS */
+
+.status-text{
+    font-weight:700;
+    color:#c9536a;
+    font-size:18px;
+}
+
+/* MESSAGE */
+
+.refund-message{
+    margin-top:18px;
+    background:#e8fff0;
+    color:#1f7a3d;
+    padding:16px 22px;
+    border-radius:14px;
+    font-weight:600;
+    border-left:6px solid #28a745;
+    font-size:15px;
+}
+
+/* PROGRESS */
+
+.progress-bar{
+    width:100%;
+    height:14px;
+    background:#eee;
+    border-radius:20px;
+    overflow:hidden;
+    margin:30px 0;
+}
+
+.progress{
+    height:100%;
+    background:linear-gradient(135deg,#c9536a,#a83852);
+}
+
+/* PRODUCT */
+
+.product-card{
+    display:grid;
+    grid-template-columns:120px 1fr auto;
+    gap:25px;
+    align-items:center;
+    padding:25px 0;
+    border-bottom:1px solid #eee;
+}
+
+.product-image{
+    width:120px;
+    height:120px;
+    object-fit:cover;
+    border-radius:20px;
+}
+
+.product-info h3{
+    font-size:24px;
+    margin-bottom:10px;
+    color:#1e1410;
+}
+
+.product-info p{
+    color:#666;
+    margin-bottom:8px;
+}
+
+.product-price{
+    color:#c9536a;
+    font-size:24px;
+    font-weight:700;
+}
+
+/* PERSONALIZED */
+
+.personalized-box{
+    margin-top:20px;
+    background:#fff7f8;
+    padding:20px;
+    border-radius:18px;
+}
+
+.personalized-title{
+    color:#c9536a;
+    margin-bottom:15px;
+}
+
+.personalized-image{
+    width:150px;
+    height:150px;
+    object-fit:cover;
+    border-radius:15px;
+    margin-top:12px;
+}
+
+/* INFO */
+
+.info-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+    margin-top:40px;
+}
+
+.info-box{
+    background:#fff7f8;
+    border-radius:25px;
+    padding:30px;
+}
+
+.info-box h3{
+    margin-bottom:20px;
+    color:#1e1410;
+}
+
+.info-box p{
+    margin-bottom:12px;
+    color:#666;
+    line-height:1.8;
+}
+
+/* BUTTON */
+
+.cancel-btn{
+    display:inline-block;
+    margin-top:35px;
+    padding:15px 28px;
+    background:red;
+    color:white;
+    border-radius:14px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.cancel-btn:hover{
+    transform:translateY(-3px);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .details-card{
+        padding:30px;
+    }
+
+    .product-card{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .info-grid{
+        grid-template-columns:1fr;
+    }
+
+    .details-header h2{
+        font-size:34px;
+    }
+
+}
+
+</style>
+
+<section class="details-section">
+
+    <div class="container details-container">
+
+        <div class="details-card">
+
+            <!-- HEADER -->
+
+            <div class="details-header">
+
+                <h2>
+
+                    Order Details
+
+                </h2>
+
+                <p>
+
+                    Order ID:
+                    {{ order.order_id }}
+
+                </p>
+
+            </div>
+
+            <!-- STATUS -->
+
+            <div class="status-text">
+
+                Status:
+                {{ order.order_status }}
+
+            </div>
+
+            <!-- CANCELLED MESSAGE -->
+
+            {% if order.order_status == 'CANCELLED' %}
+
+                {% if payment.payment_method == 'COD' %}
+
+                <div class="refund-message">
+
+                    Order Cancelled Successfully.
+
+                </div>
+
+                {% else %}
+
+                <div class="refund-message">
+
+                    Refund Will Be Credited
+                    Within 7 Working Days.
+
+                </div>
+
+                {% endif %}
+
+            {% endif %}
+
+            <!-- REFUNDED MESSAGE -->
+
+            {% if order.order_status == 'REFUNDED' %}
+
+            <div class="refund-message">
+
+                Refund Completed Successfully.
+
+            </div>
+
+            {% endif %}
+
+            <!-- PROGRESS -->
+
+            <div class="progress-bar">
+
+                {% if order.order_status == 'PENDING' %}
+
+                    <div class="progress"
+                         style="width:20%;">
+
+                    </div>
+
+                {% elif order.order_status == 'CONFIRMED' %}
+
+                    <div class="progress"
+                         style="width:40%;">
+
+                    </div>
+
+                {% elif order.order_status == 'SHIPPED' %}
+
+                    <div class="progress"
+                         style="width:70%;">
+
+                    </div>
+
+                {% elif order.order_status == 'DELIVERED' %}
+
+                    <div class="progress"
+                         style="width:100%;">
+
+                    </div>
+
+                {% elif order.order_status == 'CANCELLED' %}
+
+                    <div class="progress"
+                         style="
+                         width:100%;
+                         background:red;">
+
+                    </div>
+
+                {% elif order.order_status == 'REFUNDED' %}
+
+                    <div class="progress"
+                         style="
+                         width:100%;
+                         background:#4caf50;">
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+            <!-- PRODUCTS -->
+
+            {% for item in order_items %}
+
+            <div class="product-card">
+
+                <!-- IMAGE -->
+
+                <div>
+
+                    {% with item.gift.gift_images.first as image %}
+
+                        {% if image %}
+
+                        <img src="{{ image.image.url }}"
+                             class="product-image">
+
+                        {% else %}
+
+                        <img src="{% static 'images/no-image.png' %}"
+                             class="product-image">
+
+                        {% endif %}
+
+                    {% endwith %}
+
+                </div>
+
+                <!-- INFO -->
+
+                <div class="product-info">
+
+                    <h3>
+
+                        {{ item.gift.gift_name }}
+
+                    </h3>
+
+                    <p>
+
+                        Quantity:
+                        {{ item.quantity }}
+
+                    </p>
+
+                    <p>
+
+                        Price:
+                        ₹ {{ item.price }}
+
+                    </p>
+
+                    <!-- PERSONALIZED DETAILS -->
+
+                    {% with item.personalized_details.first as personalized %}
+
+                        {% if personalized %}
+
+                        <div class="personalized-box">
+
+                            <h4 class="personalized-title">
+
+                                Personalized Details
+
+                            </h4>
+
+                            {% if personalized.custom_message %}
+
+                            <p>
+
+                                <strong>Custom Message:</strong><br>
+
+                                {{ personalized.custom_message }}
+
+                            </p>
+
+                            {% endif %}
+
+                            {% if personalized.uploaded_photo %}
+
+                            <div>
+
+                                <strong>Uploaded Photo:</strong><br>
+
+                                <img src="{{ personalized.uploaded_photo.url }}"
+                                     class="personalized-image">
+
+                            </div>
+
+                            {% endif %}
+
+                        </div>
+
+                        {% endif %}
+
+                    {% endwith %}
+
+                    <!-- DELIVERY DATE -->
+
+                    <p>
+
+                        <strong>Delivery By:</strong>
+
+                        {% if item.gift.delivery_date %}
+
+                        {{ item.gift.delivery_date|date:"F d, Y" }}
+
+                        {% else %}
+
+                        -
+
+                        {% endif %}
+
+                    </p>
+
+                </div>
+
+                <!-- PRICE -->
+
+                <div class="product-price">
+
+                    ₹ {{ item.subtotal }}
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+            <!-- DETAILS -->
+
+            <div class="info-grid">
+
+                <!-- SHIPPING -->
+
+                <div class="info-box">
+
+                    <h3>
+
+                        Shipping Details
+
+                    </h3>
+
+                    <p>
+                        <strong>Name:</strong>
+                        {{ order.full_name }}
+                    </p>
+
+                    <p>
+                        <strong>Phone:</strong>
+                        {{ order.phone }}
+                    </p>
+
+                    <p>
+                        <strong>Place:</strong>
+                        {{ order.place }}
+                    </p>
+
+                    <p>
+                        <strong>Address:</strong>
+                        {{ order.address }}
+                    </p>
+
+                </div>
+
+                <!-- PAYMENT -->
+
+                <div class="info-box">
+
+                    <h3>
+
+                        Payment Details
+
+                    </h3>
+
+                    <p>
+                        <strong>Method:</strong>
+                        {{ payment.payment_method }}
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        {{ payment.payment_status }}
+                    </p>
+
+                    <p>
+                        <strong>Total:</strong>
+                        ₹ {{ payment.total_amount }}
+                    </p>
+
+                    {% if payment.payment_method == 'UPI' %}
+
+                    <p>
+                        <strong>UPI ID:</strong>
+                        {{ payment.upi_id }}
+                    </p>
+
+                    {% endif %}
+
+                    {% if payment.payment_method == 'CARD' %}
+
+                    <p>
+                        <strong>Card Holder:</strong>
+                        {{ payment.card_holder_name }}
+                    </p>
+
+                    <p>
+                        <strong>Card:</strong>
+                        **** **** ****
+                        {{ payment.card_last_4_digits }}
+                    </p>
+
+                    <p>
+                        <strong>Expiry:</strong>
+                        {{ payment.expiry_date }}
+                    </p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            <!-- CANCEL BUTTON -->
+
+            {% if order.order_status == 'PENDING' or order.order_status == 'CONFIRMED' or order.order_status == 'SHIPPED' %}
+
+            <a href="{% url 'cancel_order' order.id %}"
+               class="cancel-btn"
+               onclick="return confirm('Are You Sure Want To Cancel This Order?')">
+
+                Cancel Order
+
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

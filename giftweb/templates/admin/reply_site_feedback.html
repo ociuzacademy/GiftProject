@@ -1,0 +1,180 @@
+{% extends 'admin/admin_index.html' %}
+
+{% block content %}
+
+<style>
+
+.reply-section{
+    padding:80px 0;
+    background:#fff7f8;
+    min-height:100vh;
+}
+
+.reply-container{
+    max-width:950px;
+    margin:auto;
+}
+
+.reply-card{
+    background:white;
+    border-radius:30px;
+    padding:45px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.reply-title{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.reply-title h2{
+    font-size:42px;
+    color:#1e1410;
+}
+
+.feedback-box{
+    background:#fff7f8;
+    border-radius:22px;
+    padding:30px;
+    margin-bottom:35px;
+}
+
+.feedback-box p{
+    margin-bottom:15px;
+    color:#555;
+    line-height:1.8;
+}
+
+.feedback-box strong{
+    color:#1e1410;
+}
+
+.form-group{
+    margin-bottom:25px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:10px;
+    font-weight:700;
+}
+
+.form-control{
+    width:100%;
+    padding:18px;
+    border-radius:14px;
+    border:1px solid #ddd;
+    outline:none;
+    resize:none;
+}
+
+.form-control:focus{
+    border-color:#c9536a;
+}
+
+.reply-btn{
+    width:100%;
+    padding:18px;
+    border:none;
+    background:#c9536a;
+    color:white;
+    border-radius:16px;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+</style>
+
+<section class="reply-section">
+
+    <div class="container reply-container">
+
+        <div class="reply-card">
+
+            <div class="reply-title">
+
+                <h2>
+
+                    Reply Feedback
+
+                </h2>
+
+            </div>
+
+            <!-- FEEDBACK DETAILS -->
+
+            <div class="feedback-box">
+
+                <p>
+
+                    <strong>User:</strong>
+
+                    {{ feedback.user.name }}
+
+                </p>
+
+                <p>
+
+                    <strong>Type:</strong>
+
+                    {{ feedback.feedback_type }}
+
+                </p>
+
+                <p>
+
+                    <strong>Subject:</strong>
+
+                    {{ feedback.subject }}
+
+                </p>
+
+                <p>
+
+                    <strong>Message:</strong>
+
+                    {{ feedback.message }}
+
+                </p>
+
+            </div>
+
+            <!-- REPLY FORM -->
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="form-group">
+
+                    <label>
+
+                        Admin Reply
+
+                    </label>
+
+                    <textarea name="admin_reply"
+                              rows="7"
+                              class="form-control"
+                              placeholder="Write reply..."
+                              required>{{ feedback.admin_reply }}</textarea>
+
+                </div>
+
+                <button type="submit"
+                        class="reply-btn">
+
+                    Submit Reply
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,434 @@
+{% extends 'user/user_index.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .ai-page-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 50px 20px;
+        min-height: 75vh;
+    }
+
+    .ai-gift-finder {
+        width: 100%;
+        max-width: 750px;
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+    }
+
+    .ai-header {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .ai-gift-icon {
+        font-size: 45px;
+        margin-bottom: 10px;
+    }
+
+    .ai-header h1 {
+        font-size: 30px;
+        margin-bottom: 10px;
+        color: #222;
+    }
+
+    .ai-header p {
+        color: #777;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    .ai-form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .ai-form-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .ai-full-width {
+        grid-column: 1 / -1;
+    }
+
+    .ai-form-group label {
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #222;
+    }
+
+    .ai-form-group input,
+    .ai-form-group select,
+    .ai-form-group textarea {
+        width: 100%;
+        padding: 13px 15px;
+        border: 1px solid #ddd;
+        border-radius: 9px;
+        font-size: 15px;
+        outline: none;
+        background: white;
+        color: #222;
+    }
+
+    .ai-form-group input:focus,
+    .ai-form-group select:focus,
+    .ai-form-group textarea:focus {
+        border-color: #555;
+    }
+
+    .ai-form-group textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    .ai-submit-btn {
+        width: 100%;
+        margin-top: 25px;
+        padding: 15px;
+        border: none;
+        border-radius: 10px;
+        background: #222;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .ai-submit-btn:hover {
+        background: #444;
+    }
+
+    .ai-message {
+        padding: 12px 15px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        background: #ffeaea;
+        color: #b00020;
+    }
+
+    @media (max-width: 650px) {
+        .ai-form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .ai-full-width {
+            grid-column: auto;
+        }
+
+        .ai-gift-finder {
+            padding: 25px;
+        }
+    }
+</style>
+
+
+<div class="ai-page-container">
+
+    <div class="ai-gift-finder">
+
+        <!-- HEADER -->
+
+        <div class="ai-header">
+
+            <div class="ai-gift-icon">
+                🎁
+            </div>
+
+            <h1>
+                AI Gift Finder
+            </h1>
+
+            <p>
+                Tell us a little about the person and
+                our AI will find the perfect gifts for them.
+            </p>
+
+        </div>
+
+
+        <!-- DJANGO MESSAGES -->
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="ai-message">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+
+        <!-- FORM -->
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="ai-form-grid">
+
+
+                <!-- RECIPIENT -->
+
+                <div class="ai-form-group">
+
+                    <label>
+                        Who is the gift for?
+                    </label>
+
+                    <select name="recipient" required>
+
+                        <option value="">
+                            Select Recipient
+                        </option>
+
+                        <option value="Mother">Mother</option>
+                        <option value="Father">Father</option>
+                        <option value="Sister">Sister</option>
+                        <option value="Brother">Brother</option>
+                        <option value="Friend">Friend</option>
+                        <option value="Wife">Wife</option>
+                        <option value="Husband">Husband</option>
+                        <option value="Girlfriend">Girlfriend</option>
+                        <option value="Boyfriend">Boyfriend</option>
+                        <option value="Colleague">Colleague</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- AGE -->
+
+                <div class="ai-form-group">
+
+                    <label>
+                        Age
+                    </label>
+
+                    <input
+                        type="number"
+                        name="age"
+                        min="1"
+                        max="120"
+                        placeholder="Example: 25"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- GENDER -->
+
+                <div class="ai-form-group">
+
+                    <label>
+                        Gender
+                    </label>
+
+                    <select name="gender" required>
+
+                        <option value="">
+                            Select Gender
+                        </option>
+
+                        <option value="Male">
+                            Male
+                        </option>
+
+                        <option value="Female">
+                            Female
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- OCCASION -->
+
+                <div class="ai-form-group">
+
+                    <label>
+                        Occasion
+                    </label>
+
+                    <select name="occasion" required>
+
+                        <option value="">
+                            Select Occasion
+                        </option>
+
+                        <option value="Birthday">
+                            Birthday
+                        </option>
+
+                        <option value="Anniversary">
+                            Anniversary
+                        </option>
+
+                        <option value="Wedding">
+                            Wedding
+                        </option>
+
+                        <option value="Valentine's Day">
+                            Valentine's Day
+                        </option>
+
+                        <option value="Mother's Day">
+                            Mother's Day
+                        </option>
+
+                        <option value="Father's Day">
+                            Father's Day
+                        </option>
+
+                        <option value="Graduation">
+                            Graduation
+                        </option>
+
+                        <option value="Christmas">
+                            Christmas
+                        </option>
+
+                        <option value="Congratulations">
+                            Congratulations
+                        </option>
+
+                        <option value="Just Because">
+                            Just Because
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- BUDGET -->
+
+                <div class="ai-form-group ai-full-width">
+
+                    <label>
+                        Maximum Budget (₹)
+                    </label>
+
+                    <input
+                        type="number"
+                        name="budget"
+                        min="1"
+                        step="1"
+                        placeholder="Example: 2000"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- INTERESTS -->
+
+                <div class="ai-form-group ai-full-width">
+
+                    <label>
+                        Interests
+                    </label>
+
+                    <textarea
+                        name="interests"
+                        placeholder="Example: Gaming, music, technology, travelling..."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <!-- PERSONALITY -->
+
+                <div class="ai-form-group ai-full-width">
+
+                    <label>
+                        Personality
+                    </label>
+
+                    <select
+                        name="personality"
+                        required
+                    >
+
+                        <option value="">
+                            Select Personality
+                        </option>
+
+                        <option value="Introvert">
+                            Introvert
+                        </option>
+
+                        <option value="Extrovert">
+                            Extrovert
+                        </option>
+
+                        <option value="Creative">
+                            Creative
+                        </option>
+
+                        <option value="Adventurous">
+                            Adventurous
+                        </option>
+
+                        <option value="Practical">
+                            Practical
+                        </option>
+
+                        <option value="Emotional">
+                            Emotional
+                        </option>
+
+                        <option value="Funny">
+                            Funny
+                        </option>
+
+                        <option value="Tech Lover">
+                            Tech Lover
+                        </option>
+
+                        <option value="Minimalist">
+                            Minimalist
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- SUBMIT -->
+
+            <button
+                type="submit"
+                class="ai-submit-btn"
+            >
+                ✨ Find Perfect Gifts
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

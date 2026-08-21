@@ -1,0 +1,238 @@
+{% extends 'admin/admin_index.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<style>
+
+.orders-section{
+    padding:60px 0;
+    background:#fff7f8;
+    min-height:100vh;
+}
+
+.orders-container{
+    max-width:1400px;
+    margin:auto;
+}
+
+.orders-title{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.orders-title h2{
+    font-size:42px;
+    color:#1e1410;
+}
+
+.orders-grid{
+    display:grid;
+    gap:25px;
+}
+
+.order-card{
+    background:white;
+    border-radius:25px;
+    padding:25px;
+    display:grid;
+    grid-template-columns:120px 1fr auto;
+    gap:25px;
+    align-items:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.order-image{
+    width:120px;
+    height:120px;
+    border-radius:18px;
+    object-fit:cover;
+}
+
+.order-content h3{
+    font-size:26px;
+    margin-bottom:10px;
+}
+
+.order-content p{
+    color:#666;
+    margin-bottom:8px;
+}
+
+.status{
+    display:inline-block;
+    padding:8px 18px;
+    border-radius:30px;
+    color:white;
+    font-size:13px;
+    font-weight:600;
+}
+
+.PENDING{
+    background:#ff9800;
+}
+
+.CONFIRMED{
+    background:#2196f3;
+}
+
+.SHIPPED{
+    background:#9c27b0;
+}
+
+.DELIVERED{
+    background:#4caf50;
+}
+
+.CANCELLED{
+    background:red;
+}
+
+.REFUNDED{
+    background:#009688;
+}
+
+.SUCCESS{
+    background:#4caf50;
+}
+
+.FAILED{
+    background:red;
+}
+
+.view-btn{
+    padding:14px 24px;
+    background:#c9536a;
+    color:white;
+    border-radius:14px;
+    text-decoration:none;
+    font-weight:600;
+}
+
+</style>
+
+<section class="orders-section">
+
+    <div class="container orders-container">
+
+        <div class="orders-title">
+
+            <h2>
+                All Orders
+            </h2>
+
+        </div>
+
+        <div class="orders-grid">
+
+            {% for order in orders %}
+
+            {% with order.order_items.first as item %}
+
+            <div class="order-card">
+
+                <!-- IMAGE -->
+
+                <div>
+
+                    {% with item.gift.gift_images.first as image %}
+
+                        {% if image %}
+
+                        <img src="{{ image.image.url }}"
+                             class="order-image">
+
+                        {% endif %}
+
+                    {% endwith %}
+
+                </div>
+
+                <!-- CONTENT -->
+
+                <div class="order-content">
+
+                    <h3>
+
+                        {{ item.gift.gift_name }}
+
+                    </h3>
+
+                    <p>
+
+                        <strong>User:</strong>
+                        {{ order.user.name }}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Order ID:</strong>
+                        {{ order.order_id }}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Total:</strong>
+                        ₹ {{ order.total_amount }}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Order Status:</strong>
+
+                        <span class="status {{ order.order_status }}">
+
+                            {{ order.order_status }}
+
+                        </span>
+
+                    </p>
+
+                    <p>
+
+                        <strong>Payment Status:</strong>
+
+                        {% with order.payment_set.first as payment %}
+
+                        <span class="status {{ payment.payment_status }}">
+
+                            {{ payment.payment_status }}
+
+                        </span>
+
+                        {% endwith %}
+
+                    </p>
+
+                </div>
+
+                <!-- BUTTON -->
+
+                <div>
+
+                    <a href="{% url 'admin_order_details' order.id %}"
+                       class="view-btn">
+
+                        View Details
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% endwith %}
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

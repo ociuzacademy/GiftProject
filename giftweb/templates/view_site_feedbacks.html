@@ -1,0 +1,151 @@
+{% extends 'index.html' %}
+
+{% block content %}
+
+<style>
+
+.feedback-section{
+    padding:80px 0;
+    background:#fff7f8;
+    min-height:100vh;
+}
+
+.feedback-container{
+    max-width:1300px;
+    margin:auto;
+}
+
+.feedback-grid{
+    display:grid;
+    gap:25px;
+}
+
+.feedback-card{
+    background:white;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.feedback-top{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:15px;
+}
+
+.feedback-user{
+    font-size:24px;
+    font-weight:700;
+}
+
+.feedback-rating{
+    color:#c9536a;
+    font-size:22px;
+}
+
+.feedback-type{
+    display:inline-block;
+    padding:8px 16px;
+    background:#fff7f8;
+    border-radius:30px;
+    margin-bottom:18px;
+    font-size:13px;
+    font-weight:600;
+}
+
+.feedback-subject{
+    font-size:22px;
+    margin-bottom:15px;
+}
+
+.feedback-message{
+    color:#666;
+    line-height:1.8;
+}
+
+.reply-box{
+    margin-top:20px;
+    background:#fff7f8;
+    padding:18px;
+    border-radius:16px;
+}
+
+</style>
+
+<section class="feedback-section">
+
+    <div class="container feedback-container">
+
+        <div class="feedback-grid">
+
+            {% for feedback in feedbacks %}
+
+            <div class="feedback-card">
+
+                <div class="feedback-top">
+
+                    <div class="feedback-user">
+
+                        {{ feedback.user.name }}
+
+                    </div>
+
+                    <div class="feedback-rating">
+
+                        {% for i in "12345" %}
+
+                            {% if forloop.counter <= feedback.rating %}
+
+                            ⭐
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+                <div class="feedback-type">
+
+                    {{ feedback.feedback_type }}
+
+                </div>
+
+                <div class="feedback-subject">
+
+                    {{ feedback.subject }}
+
+                </div>
+
+                <div class="feedback-message">
+
+                    {{ feedback.message }}
+
+                </div>
+
+                {% if feedback.admin_reply %}
+
+                <div class="reply-box">
+
+                    <strong>Admin Reply:</strong>
+
+                    <br><br>
+
+                    {{ feedback.admin_reply }}
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

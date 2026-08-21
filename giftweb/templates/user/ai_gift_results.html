@@ -1,0 +1,319 @@
+{% extends 'user/user_index.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .ai-results-container {
+        max-width: 1200px;
+        margin: auto;
+        padding: 50px 20px;
+    }
+
+    .ai-results-heading {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .ai-results-heading h1 {
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+
+    .ai-results-heading p {
+        color: #666;
+        font-size: 16px;
+    }
+
+    .preference-box {
+        max-width: 850px;
+        margin: 30px auto 40px;
+        padding: 20px;
+        background: white;
+        border-radius: 14px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+        text-align: center;
+        line-height: 1.8;
+    }
+
+    .preference-box strong {
+        color: #111;
+    }
+
+    .gift-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+    }
+
+    .gift-card {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        transition: 0.3s;
+    }
+
+    .gift-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .gift-image {
+        width: 100%;
+        height: 250px;
+        background: #eee;
+        overflow: hidden;
+    }
+
+    .gift-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .no-image {
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 60px;
+    }
+
+    .gift-content {
+        padding: 22px;
+    }
+
+    .ai-badge {
+        display: inline-block;
+        padding: 6px 10px;
+        background: #eeeeee;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+        margin-bottom: 12px;
+    }
+
+    .gift-name {
+        font-size: 20px;
+        margin-bottom: 8px;
+    }
+
+    .category {
+        color: #777;
+        font-size: 14px;
+        margin-bottom: 12px;
+    }
+
+    .price {
+        font-size: 21px;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+    .reason {
+        background: #f7f7f7;
+        padding: 14px;
+        border-radius: 10px;
+        font-size: 14px;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    .reason strong {
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    .view-btn {
+        display: block;
+        text-decoration: none;
+        text-align: center;
+        background: #222;
+        color: white;
+        padding: 12px;
+        border-radius: 8px;
+        font-weight: bold;
+    }
+
+    .view-btn:hover {
+        background: #444;
+        color: white;
+    }
+
+    .try-again {
+        text-align: center;
+        margin-top: 40px;
+    }
+
+    .try-again a {
+        display: inline-block;
+        text-decoration: none;
+        padding: 13px 25px;
+        border: 1px solid #222;
+        color: #222;
+        border-radius: 8px;
+    }
+
+    @media(max-width: 900px) {
+        .gift-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media(max-width: 600px) {
+        .gift-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+
+<div class="ai-results-container">
+
+    <div class="ai-results-heading">
+
+        <h1>🎁 Your AI Gift Recommendations</h1>
+
+        <p>
+            Based on the information you provided,
+            these gifts are the best matches.
+        </p>
+
+    </div>
+
+
+    <!-- USER PREFERENCES -->
+
+    <div class="preference-box">
+
+        <strong>{{ recipient }}</strong>,
+        Age {{ age }}
+
+        &nbsp;•&nbsp;
+
+        {{ gender }}
+
+        &nbsp;•&nbsp;
+
+        {{ occasion }}
+
+        &nbsp;•&nbsp;
+
+        Budget ₹{{ budget|floatformat:0 }}
+
+        <br>
+
+        Interested in
+        <strong>{{ interests }}</strong>
+
+        &nbsp;•&nbsp;
+
+        Personality:
+        <strong>{{ personality }}</strong>
+
+    </div>
+
+
+    <!-- AI RECOMMENDATIONS -->
+
+    <div class="gift-grid">
+
+        {% for item in recommendations %}
+
+        <div class="gift-card">
+
+
+            <!-- PRODUCT IMAGE -->
+
+            <div class="gift-image">
+
+                {% with image=item.gift.images.first %}
+
+                    {% if image %}
+
+                        <img
+                            src="{{ image.image.url }}"
+                            alt="{{ item.gift.gift_name }}"
+                        >
+
+                    {% else %}
+
+                        <div class="no-image">
+                            🎁
+                        </div>
+
+                    {% endif %}
+
+                {% endwith %}
+
+            </div>
+
+
+            <!-- PRODUCT DETAILS -->
+
+            <div class="gift-content">
+
+                <span class="ai-badge">
+                    ✨ AI Recommended
+                </span>
+
+
+                <h2 class="gift-name">
+                    {{ item.gift.gift_name }}
+                </h2>
+
+
+                <div class="category">
+                    {{ item.gift.category.category_name }}
+                </div>
+
+
+                <div class="price">
+                    ₹{{ item.gift.price }}
+                </div>
+
+
+                <!-- AI REASON -->
+
+                <div class="reason">
+
+                    <strong>
+                        ✨ Why AI recommends this
+                    </strong>
+
+                    {{ item.reason }}
+
+                </div>
+
+
+                <a
+                    href="{% url 'product_details' item.gift.id %}"
+                    class="view-btn"
+                >
+                    View Product
+                </a>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+            <p>No recommendations found.</p>
+
+        {% endfor %}
+
+    </div>
+
+
+    <div class="try-again">
+
+        <a href="{% url 'ai_gift_recommendation' %}">
+            ↻ Try Different Preferences
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,305 @@
+{% extends 'admin/admin_index.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<style>
+
+.edit-section{
+    padding:80px 0;
+    background:#fff7f8;
+    min-height:100vh;
+}
+
+.edit-container{
+    max-width:1100px;
+    margin:auto;
+}
+
+.edit-card{
+    background:white;
+    padding:50px;
+    border-radius:30px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.full-width{
+    grid-column:1/3;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:10px;
+    font-weight:600;
+}
+
+.form-control{
+    width:100%;
+    padding:15px;
+    border:1px solid #ddd;
+    border-radius:14px;
+}
+
+textarea.form-control{
+    height:130px;
+    resize:none;
+}
+
+.update-btn{
+    width:100%;
+    padding:16px;
+    border:none;
+    background:#c9536a;
+    color:white;
+    border-radius:14px;
+    margin-top:25px;
+    font-size:16px;
+    font-weight:600;
+}
+
+.image-grid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.image-box{
+    position:relative;
+}
+
+.image-box img{
+    width:170px;
+    height:170px;
+    object-fit:cover;
+    border-radius:20px;
+}
+
+.delete-btn{
+    position:absolute;
+    top:-10px;
+    right:-10px;
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    background:red;
+    color:white;
+    text-decoration:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+</style>
+
+<section class="edit-section">
+
+    <div class="container edit-container">
+
+        <div class="edit-card">
+
+            <h2 style="margin-bottom:40px;">
+
+                Edit Gift
+
+            </h2>
+
+            <form method="POST"
+                  enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label>
+                            Category
+                        </label>
+
+                        <select name="category"
+                                class="form-control">
+
+                            {% for category in categories %}
+
+                            <option value="{{ category.id }}"
+                            {% if category.id == gift.category.id %}
+                            selected
+                            {% endif %}>
+
+                                {{ category.category_name }}
+
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>
+                            Gift Name
+                        </label>
+
+                        <input type="text"
+                               name="gift_name"
+                               value="{{ gift.gift_name }}"
+                               class="form-control">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>
+                            Price
+                        </label>
+
+                        <input type="number"
+                               name="price"
+                               value="{{ gift.price }}"
+                               class="form-control">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>
+                            Stock
+                        </label>
+
+                        <input type="number"
+                               name="stock"
+                               value="{{ gift.stock }}"
+                               class="form-control">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>
+                            Delivery Date
+                        </label>
+
+                        <input type="date"
+                               name="delivery_date"
+                               value="{{ gift.delivery_date|date:'Y-m-d' }}"
+                               class="form-control">
+
+                    </div>
+
+                    <!-- PERSONALIZED -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Personalized Gift
+                        </label>
+
+                        <div style="
+                        display:flex;
+                        align-items:center;
+                        gap:12px;
+                        margin-top:15px;">
+
+                            <input type="checkbox"
+                                   name="is_personalized"
+                                   style="
+                                   width:20px;
+                                   height:20px;"
+
+                                   {% if gift.is_personalized %}
+                                   checked
+                                   {% endif %}>
+
+                            <span>
+
+                                Enable Personalized Gift
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group full-width">
+
+                        <label>
+                            Description
+                        </label>
+
+                        <textarea name="description"
+                                  class="form-control">{{ gift.description }}</textarea>
+
+                    </div>
+
+                    <!-- EXISTING IMAGES -->
+
+                    <div class="form-group full-width">
+
+                        <label>
+                            Existing Images
+                        </label>
+
+                        <div class="image-grid">
+
+                            {% for image in gift.gift_images.all %}
+
+                            <div class="image-box">
+
+                                <img src="{{ image.image.url }}">
+
+                                <a href="{% url 'delete_gift_image' image.id %}"
+                                   class="delete-btn">
+
+                                    ×
+
+                                </a>
+
+                            </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+                    <!-- NEW IMAGES -->
+
+                    <div class="form-group full-width">
+
+                        <label>
+                            Add New Images
+                        </label>
+
+                        <input type="file"
+                               name="gift_images"
+                               multiple
+                               class="form-control">
+
+                    </div>
+
+                </div>
+
+                <button type="submit"
+                        class="update-btn">
+
+                    Update Gift
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,178 @@
+{% extends 'user/user_index.html' %}
+
+{% block content %}
+
+<style>
+
+.feedback-section{
+    padding:80px 0;
+    background:#fff7f8;
+    min-height:100vh;
+}
+
+.feedback-container{
+    max-width:900px;
+    margin:auto;
+}
+
+.feedback-card{
+    background:white;
+    padding:45px;
+    border-radius:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.feedback-card h2{
+    margin-bottom:30px;
+    text-align:center;
+    color:#1e1410;
+}
+
+.form-group{
+    margin-bottom:25px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:10px;
+    font-weight:600;
+}
+
+.form-control{
+    width:100%;
+    padding:16px;
+    border:1px solid #ddd;
+    border-radius:14px;
+}
+
+.submit-btn{
+    width:100%;
+    padding:18px;
+    border:none;
+    background:#c9536a;
+    color:white;
+    border-radius:14px;
+    font-size:16px;
+    font-weight:600;
+}
+
+</style>
+
+<section class="feedback-section">
+
+    <div class="container feedback-container">
+
+        <div class="feedback-card">
+
+            <h2>
+
+                Website Feedback
+
+            </h2>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="form-group">
+
+                    <label>Feedback Type</label>
+
+                    <select name="feedback_type"
+                            class="form-control"
+                            required>
+
+                        <option value="">
+                            Select
+                        </option>
+
+                        <option value="FEEDBACK">
+                            Feedback
+                        </option>
+
+                        <option value="COMPLAINT">
+                            Complaint
+                        </option>
+
+                        <option value="SUGGESTION">
+                            Suggestion
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Rating</label>
+
+                    <select name="rating"
+                            class="form-control"
+                            required>
+
+                        <option value="">
+                            Select Rating
+                        </option>
+
+                        <option value="5">
+                            ⭐⭐⭐⭐⭐
+                        </option>
+
+                        <option value="4">
+                            ⭐⭐⭐⭐
+                        </option>
+
+                        <option value="3">
+                            ⭐⭐⭐
+                        </option>
+
+                        <option value="2">
+                            ⭐⭐
+                        </option>
+
+                        <option value="1">
+                            ⭐
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Subject</label>
+
+                    <input type="text"
+                           name="subject"
+                           class="form-control"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Message</label>
+
+                    <textarea name="message"
+                              rows="6"
+                              class="form-control"
+                              required></textarea>
+
+                </div>
+
+                <button type="submit"
+                        class="submit-btn">
+
+                    Submit Feedback
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

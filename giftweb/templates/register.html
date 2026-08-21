@@ -1,0 +1,454 @@
+{% extends 'index.html' %}
+
+{% block content %}
+
+<style>
+
+.register-section{
+    padding:100px 0;
+    background:linear-gradient(to bottom,#fff,#fff5f5);
+    min-height:100vh;
+}
+
+.register-container{
+    max-width:1150px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    background:white;
+    border-radius:30px;
+    overflow:hidden;
+    box-shadow:0 20px 60px rgba(0,0,0,0.08);
+}
+
+.register-left{
+    background:
+    linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.45)),
+    url('https://images.unsplash.com/photo-1513475382585-d06e58bcb0ff?q=80&w=1200');
+    background-size:cover;
+    background-position:center;
+    padding:70px;
+    color:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.register-left h1{
+    font-size:58px;
+    margin-bottom:25px;
+    line-height:1.2;
+}
+
+.register-left p{
+    line-height:1.9;
+    color:rgba(255,255,255,0.9);
+    font-size:16px;
+}
+
+.register-right{
+    padding:70px 60px;
+}
+
+.register-title{
+    margin-bottom:35px;
+}
+
+.register-title h2{
+    font-size:42px;
+    margin-bottom:10px;
+    color:#1e1410;
+}
+
+.register-title p{
+    color:#777;
+    font-size:15px;
+}
+
+.form-group{
+    margin-bottom:22px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+    color:#333;
+}
+
+.form-control{
+    width:100%;
+    padding:15px 18px;
+    border:1px solid #ddd;
+    border-radius:14px;
+    outline:none;
+    transition:0.3s;
+    font-size:15px;
+    background:#fafafa;
+}
+
+.form-control:focus{
+    border-color:#c9536a;
+    background:white;
+    box-shadow:0 0 0 4px rgba(201,83,106,0.1);
+}
+
+textarea.form-control{
+    resize:none;
+    height:120px;
+}
+
+.register-btn{
+    width:100%;
+    padding:16px;
+    border:none;
+    background:linear-gradient(135deg,#c9536a,#a83852);
+    color:white;
+    border-radius:14px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:600;
+    transition:0.3s;
+    margin-top:10px;
+    box-shadow:0 10px 25px rgba(201,83,106,0.25);
+}
+
+.register-btn:hover{
+    transform:translateY(-3px);
+}
+
+.message{
+    padding:14px;
+    border-radius:12px;
+    margin-bottom:20px;
+    font-size:14px;
+    font-weight:500;
+}
+
+.success{
+    background:#e9fff0;
+    color:green;
+}
+
+.error{
+    background:#ffecec;
+    color:red;
+}
+
+.login-link{
+    text-align:center;
+    margin-top:25px;
+    color:#777;
+}
+
+.login-link a{
+    color:#c9536a;
+    font-weight:600;
+    text-decoration:none;
+}
+
+.password-rules{
+    margin-top:10px;
+    color:#777;
+    font-size:13px;
+    line-height:1.8;
+}
+
+#strengthText{
+    display:block;
+    margin-top:10px;
+    font-size:14px;
+    font-weight:600;
+}
+
+@media(max-width:900px){
+
+    .register-container{
+        grid-template-columns:1fr;
+    }
+
+    .register-left{
+        min-height:300px;
+    }
+
+}
+
+@media(max-width:600px){
+
+    .register-right{
+        padding:40px 25px;
+    }
+
+    .register-left{
+        padding:40px 25px;
+    }
+
+    .register-left h1{
+        font-size:42px;
+    }
+
+    .register-title h2{
+        font-size:34px;
+    }
+
+}
+
+</style>
+
+<section class="register-section">
+
+    <div class="container">
+
+        <div class="register-container">
+
+            <!-- LEFT SIDE -->
+
+            <div class="register-left">
+
+                <h1>
+                    Join GIFTIFY 🎁
+                </h1>
+
+                <p>
+                    Create your account and explore premium personalized gifts,
+                    smart wishlist features, special offers, and unforgettable
+                    gifting experiences designed with love.
+                </p>
+
+            </div>
+
+            <!-- RIGHT SIDE -->
+
+            <div class="register-right">
+
+                <div class="register-title">
+
+                    <h2>
+                        Create Account
+                    </h2>
+
+                    <p>
+                        Register now and start your gifting journey
+                    </p>
+
+                </div>
+
+                <!-- MESSAGES -->
+
+                {% if messages %}
+
+                    {% for message in messages %}
+
+                        <div class="message {{ message.tags }}">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                {% endif %}
+
+                <!-- FORM -->
+
+                <form method="POST" enctype="multipart/form-data">
+
+                    {% csrf_token %}
+
+                    <!-- NAME -->
+
+                    <div class="form-group">
+
+                        <label>Full Name</label>
+
+                        <input type="text"
+                               name="name"
+                               class="form-control"
+                               placeholder="Enter your full name"
+                               required>
+
+                    </div>
+
+                    <!-- EMAIL -->
+
+                    <div class="form-group">
+
+                        <label>Email Address</label>
+
+                        <input type="email"
+                               name="email"
+                               class="form-control"
+                               placeholder="Enter your email"
+                               required>
+
+                    </div>
+
+                    <!-- PHONE -->
+
+                    <div class="form-group">
+
+                        <label>Phone Number</label>
+
+                        <input type="text"
+                               name="phone"
+                               class="form-control"
+                               maxlength="10"
+                               pattern="[0-9]{10}"
+                               title="Phone number must contain 10 digits"
+                               placeholder="Enter phone number"
+                               required>
+
+                    </div>
+
+                    <!-- PASSWORD -->
+
+                    <div class="form-group">
+
+                        <label>Password</label>
+
+                        <input type="password"
+                               name="password"
+                               id="password"
+                               class="form-control"
+                               minlength="8"
+                               placeholder="Create password"
+                               required>
+
+                        <small class="password-rules">
+
+                            Password must contain:
+                            <br>
+                            • Minimum 8 characters
+                            <br>
+                            • Uppercase letter
+                            <br>
+                            • Lowercase letter
+                            <br>
+                            • Number
+                            <br>
+                            • Special character
+
+                        </small>
+
+                        <small id="strengthText"></small>
+
+                    </div>
+
+                    <!-- CONFIRM PASSWORD -->
+
+                    <div class="form-group">
+
+                        <label>Confirm Password</label>
+
+                        <input type="password"
+                               name="confirm_password"
+                               class="form-control"
+                               placeholder="Confirm password"
+                               required>
+
+                    </div>
+
+                    <!-- ADDRESS -->
+
+                    <div class="form-group">
+
+                        <label>Address</label>
+
+                        <textarea name="address"
+                                  class="form-control"
+                                  placeholder="Enter your address"
+                                  required></textarea>
+
+                    </div>
+
+                    <!-- IMAGE -->
+
+                    <div class="form-group">
+
+                        <label>Profile Image</label>
+
+                        <input type="file"
+                               name="profile_image"
+                               class="form-control"
+                               accept="image/*"
+                               required>
+
+                    </div>
+
+                    <!-- BUTTON -->
+
+                    <button type="submit"
+                            class="register-btn">
+
+                        Register Now
+
+                    </button>
+
+                </form>
+
+                <!-- LOGIN -->
+
+                <div class="login-link">
+
+                    Already have an account?
+
+                    <a href="{% url 'login' %}">
+                        Login
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PASSWORD STRENGTH -->
+
+<script>
+
+const passwordInput = document.getElementById('password');
+
+const strengthText = document.getElementById('strengthText');
+
+passwordInput.addEventListener('keyup', () => {
+
+    const password = passwordInput.value;
+
+    let strength = 0;
+
+    if(password.length >= 8) strength++;
+
+    if(password.match(/[A-Z]/)) strength++;
+
+    if(password.match(/[a-z]/)) strength++;
+
+    if(password.match(/[0-9]/)) strength++;
+
+    if(password.match(/[@$!%*?&]/)) strength++;
+
+    if(strength <= 2){
+
+        strengthText.innerHTML = "Weak Password";
+        strengthText.style.color = "red";
+
+    }
+    else if(strength <= 4){
+
+        strengthText.innerHTML = "Medium Password";
+        strengthText.style.color = "orange";
+
+    }
+    else{
+
+        strengthText.innerHTML = "Strong Password";
+        strengthText.style.color = "green";
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

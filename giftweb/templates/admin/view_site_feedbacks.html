@@ -1,0 +1,274 @@
+{% extends 'admin/admin_index.html' %}
+
+{% block content %}
+
+<style>
+
+.feedback-section{
+    padding:70px 0;
+    background:#fff7f8;
+    min-height:100vh;
+}
+
+.feedback-container{
+    max-width:1400px;
+    margin:auto;
+}
+
+.feedback-title{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.feedback-title h2{
+    font-size:44px;
+    color:#1e1410;
+}
+
+.feedback-grid{
+    display:grid;
+    gap:30px;
+}
+
+.feedback-card{
+    background:white;
+    border-radius:28px;
+    padding:35px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.feedback-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.feedback-user{
+    font-size:28px;
+    font-weight:700;
+    color:#1e1410;
+}
+
+.feedback-rating{
+    color:#c9536a;
+    font-size:24px;
+}
+
+.feedback-type{
+    display:inline-block;
+    padding:10px 18px;
+    background:#fff0f3;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:700;
+    color:#c9536a;
+    margin-bottom:18px;
+}
+
+.feedback-subject{
+    font-size:24px;
+    font-weight:700;
+    margin-bottom:15px;
+    color:#1e1410;
+}
+
+.feedback-message{
+    color:#555;
+    line-height:1.9;
+    margin-bottom:25px;
+    font-size:15px;
+}
+
+.reply-box{
+    background:#f8fff9;
+    border-left:5px solid #28a745;
+    padding:18px;
+    border-radius:16px;
+    margin-bottom:25px;
+}
+
+.reply-box strong{
+    color:#28a745;
+}
+
+.feedback-date{
+    color:#888;
+    font-size:14px;
+    margin-bottom:25px;
+}
+
+.button-group{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.reply-btn{
+    padding:14px 24px;
+    background:#c9536a;
+    color:white;
+    text-decoration:none;
+    border-radius:14px;
+    font-weight:600;
+}
+
+.delete-btn{
+    padding:14px 24px;
+    background:red;
+    color:white;
+    text-decoration:none;
+    border-radius:14px;
+    font-weight:600;
+}
+
+@media(max-width:768px){
+
+    .feedback-card{
+        padding:25px;
+    }
+
+    .feedback-user{
+        font-size:24px;
+    }
+
+}
+
+</style>
+
+<section class="feedback-section">
+
+    <div class="container feedback-container">
+
+        <div class="feedback-title">
+
+            <h2>
+
+                Website Feedbacks
+
+            </h2>
+
+        </div>
+
+        <div class="feedback-grid">
+
+            {% for feedback in feedbacks %}
+
+            <div class="feedback-card">
+
+                <!-- TOP -->
+
+                <div class="feedback-top">
+
+                    <div class="feedback-user">
+
+                        {{ feedback.user.name }}
+
+                    </div>
+
+                    <div class="feedback-rating">
+
+                        {% for i in "12345" %}
+
+                            {% if forloop.counter <= feedback.rating %}
+
+                            ⭐
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+                <!-- TYPE -->
+
+                <div class="feedback-type">
+
+                    {{ feedback.feedback_type }}
+
+                </div>
+
+                <!-- SUBJECT -->
+
+                <div class="feedback-subject">
+
+                    {{ feedback.subject }}
+
+                </div>
+
+                <!-- MESSAGE -->
+
+                <div class="feedback-message">
+
+                    {{ feedback.message }}
+
+                </div>
+
+                <!-- DATE -->
+
+                <div class="feedback-date">
+
+                    {{ feedback.created_at }}
+
+                </div>
+
+                <!-- ADMIN REPLY -->
+
+                {% if feedback.admin_reply %}
+
+                <div class="reply-box">
+
+                    <strong>Admin Reply:</strong>
+
+                    <br><br>
+
+                    {{ feedback.admin_reply }}
+
+                </div>
+
+                {% endif %}
+
+                <!-- BUTTONS -->
+
+                <div class="button-group">
+
+                    <a href="{% url 'admin_reply_site_feedback' feedback.id %}"
+                       class="reply-btn">
+
+                        Reply
+
+                    </a>
+
+                    <a href="{% url 'delete_site_feedback' feedback.id %}"
+                       class="delete-btn"
+                       onclick="return confirm('Delete This Feedback?')">
+
+                        Delete
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <h3 style="text-align:center;">
+
+                No Feedbacks Found
+
+            </h3>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
